@@ -1,968 +1,557 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مذكرة رسمية – منصة ارتقِ | الأستاذ خليل البلوشي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --navy:        #0B2545;
-  --royal:       #1B3F72;
-  --azure:       #1A6FA8;
-  --sky:         #4FA3D1;
-  --gold:        #C8982A;
-  --gold-light:  #EDD07A;
-  --gold-xlight: #FBF0CC;
-  --cream:       #FDFAF4;
-  --warm:        #F5F1E8;
-  --border:      #D6E4F0;
-  --text-dark:   #0E1E30;
-  --text-mid:    #2C3E55;
-  --text-soft:   #6B7F96;
-  --text-xsoft:  #9AAFC4;
-}
-
-/* ─── RESET ─────────────────────────────────────────────── */
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-
-/* ─── BODY ───────────────────────────────────────────────── */
-body {
-  font-family: 'Tajawal', sans-serif;
-  background: #0B2545;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 20% 10%, #1B3F7222 0%, transparent 60%),
-    radial-gradient(ellipse 60% 80% at 80% 90%, #C8982A11 0%, transparent 55%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: clamp(16px, 4vw, 48px) clamp(8px, 3vw, 24px);
-  color: var(--text-dark);
-}
-
-/* ─── PAGE WRAPPER ───────────────────────────────────────── */
-.page {
-  background: var(--cream);
-  width: 100%;
-  max-width: 860px;
-  border-radius: clamp(8px, 2vw, 16px);
-  overflow: hidden;
-  box-shadow:
-    0 40px 100px rgba(0,0,0,0.5),
-    0 0 0 1px rgba(200,152,42,0.25),
-    inset 0 0 0 1px rgba(255,255,255,0.05);
-  animation: pageIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
-}
-
-@keyframes pageIn {
-  from { opacity:0; transform:translateY(30px) scale(0.98); }
-  to   { opacity:1; transform:translateY(0) scale(1); }
-}
-
-/* ─── DECORATIVE TOP BAND ────────────────────────────────── */
-.top-band {
-  height: 5px;
-  background: linear-gradient(to left, var(--gold-light), var(--gold), var(--royal), var(--navy));
-}
-
-/* ─── MINISTRY BAR ───────────────────────────────────────── */
-.ministry-bar {
-  background: var(--navy);
-  padding: clamp(10px,2vw,14px) clamp(20px,5vw,52px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ministry-text {
-  font-family: 'Amiri', serif;
-  font-size: clamp(11px, 1.8vw, 13.5px);
-  color: rgba(255,255,255,0.75);
-  line-height: 1.9;
-  text-align: right;
-}
-
-.ministry-text strong {
-  color: var(--gold-light);
-  font-weight: 700;
-}
-
-.doc-ref {
-  text-align: left;
-  font-size: clamp(10px, 1.5vw, 11.5px);
-  color: rgba(255,255,255,0.5);
-  line-height: 2;
-  font-weight: 300;
-}
-
-.doc-ref span { display:block; }
-.doc-ref b { color: var(--sky); font-weight:600; }
-
-/* ─── HEADER ─────────────────────────────────────────────── */
-.header {
-  background: var(--cream);
-  padding: clamp(24px,4vw,48px) clamp(20px,5vw,52px) clamp(20px,3vw,32px);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Watermark pattern */
-.header::before {
-  content: 'ارتقِ';
-  position: absolute;
-  bottom: -20px; left: -10px;
-  font-family: 'Amiri', serif;
-  font-size: clamp(80px, 18vw, 160px);
-  font-weight: 700;
-  color: var(--navy);
-  opacity: 0.03;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.bismillah {
-  text-align: center;
-  font-family: 'Amiri', serif;
-  font-size: clamp(13px, 2.2vw, 16px);
-  color: var(--text-soft);
-  font-style: italic;
-  margin-bottom: clamp(18px, 3vw, 28px);
-  opacity: 0.8;
-  letter-spacing: 0.5px;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: clamp(20px, 3vw, 30px);
-}
-
-.divider-line {
-  flex:1;
-  height: 1px;
-  background: linear-gradient(to left, var(--border), transparent);
-}
-.divider-line.r { background: linear-gradient(to right, var(--border), transparent); }
-
-.divider-gem {
-  width: 8px; height: 8px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  flex-shrink: 0;
-  box-shadow: 0 0 0 3px var(--gold-xlight);
-}
-
-/* Heading */
-.heading-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 20px);
-  flex-wrap: wrap;
-  text-align: center;
-}
-
-.heading-icon {
-  width: clamp(52px, 9vw, 72px);
-  height: clamp(52px, 9vw, 72px);
-  border-radius: 50%;
-  background: var(--navy);
-  border: 2.5px solid var(--gold);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(11,37,69,0.25), 0 0 0 6px rgba(200,152,42,0.1);
-}
-
-.heading-icon-main {
-  font-family: 'Amiri', serif;
-  font-size: clamp(14px, 2.5vw, 20px);
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.heading-icon-sub {
-  font-size: clamp(7px, 1.2vw, 9px);
-  color: rgba(255,255,255,0.5);
-  margin-top: 2px;
-}
-
-.heading-text { flex: 1; min-width: min(240px, 100%); }
-
-.label-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--navy);
-  color: var(--gold-light);
-  font-size: clamp(9px, 1.4vw, 11px);
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 4px 14px;
-  border-radius: 2px;
-  margin-bottom: clamp(8px, 1.5vw, 12px);
-}
-
-.label-chip::before, .label-chip::after {
-  content: '◆';
-  font-size: 6px;
-  opacity: 0.7;
-}
-
-.title-main {
-  font-family: 'Amiri', serif;
-  font-size: clamp(20px, 4.5vw, 34px);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.4;
-  margin-bottom: 6px;
-}
-
-.title-sub {
-  font-size: clamp(12px, 2vw, 15px);
-  color: var(--azure);
-  font-weight: 500;
-}
-
-.title-rule {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: clamp(10px, 2vw, 16px);
-}
-
-.rule-line {
-  height: 2px;
-  width: clamp(40px, 8vw, 80px);
-  background: linear-gradient(to left, var(--gold), transparent);
-  border-radius: 1px;
-}
-
-.rule-line.r { background: linear-gradient(to right, var(--gold), transparent); }
-.rule-center { color:var(--gold); font-size:10px; }
-
-/* ─── INFO TABLE ─────────────────────────────────────────── */
-.info-section {
-  padding: 0 clamp(20px,5vw,52px) clamp(16px,3vw,28px);
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 12px rgba(11,37,69,0.06);
-}
-
-.info-cell {
-  display: flex;
-  flex-direction: column;
-  border-left: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.info-cell:last-child { border-left: none; }
-
-.info-cell-label {
-  background: var(--navy);
-  color: var(--gold-light);
-  font-size: clamp(10px, 1.6vw, 12px);
-  font-weight: 700;
-  padding: 7px 14px;
-  letter-spacing: 0.3px;
-}
-
-.info-cell-value {
-  background: var(--warm);
-  color: var(--text-mid);
-  font-size: clamp(11px, 1.7vw, 12.5px);
-  padding: 9px 14px;
-  line-height: 1.7;
-  flex: 1;
-}
-
-.info-cell-value a {
-  color: var(--azure);
-  text-decoration: none;
-  direction: ltr;
-  unicode-bidi: embed;
-  font-size: clamp(10px, 1.5vw, 11.5px);
-  word-break: break-all;
-  display: inline-block;
-}
-
-.info-cell-value a:hover { text-decoration: underline; }
-
-/* Full-width cell */
-.info-cell.full { grid-column: 1 / -1; border-left: none; }
-
-/* ─── STATS STRIP ────────────────────────────────────────── */
-.stats-section {
-  padding: 0 clamp(20px,5vw,52px) clamp(20px,3vw,32px);
-}
-
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  background: var(--navy);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 8px 30px rgba(11,37,69,0.3);
-  position: relative;
-}
-
-.stats-strip::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(200,152,42,0.08) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(14px,2.5vw,22px) clamp(6px,1vw,10px);
-  border-left: 1px solid rgba(255,255,255,0.07);
-  text-align: center;
-  transition: background 0.25s;
-}
-
-.stat-item:first-child { border-left: none; }
-.stat-item:hover { background: rgba(255,255,255,0.03); }
-
-.stat-num {
-  font-family: 'Amiri', serif;
-  font-size: clamp(22px, 4vw, 32px);
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.stat-label {
-  font-size: clamp(8.5px, 1.3vw, 10.5px);
-  color: rgba(255,255,255,0.6);
-  line-height: 1.4;
-}
-
-/* ─── BODY SECTIONS ──────────────────────────────────────── */
-.body-section {
-  padding: 0 clamp(20px,5vw,52px);
-}
-
-.section-block {
-  margin-bottom: clamp(20px,3vw,32px);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: clamp(10px,2vw,16px);
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--border);
-}
-
-.section-num {
-  width: clamp(28px,4vw,36px);
-  height: clamp(28px,4vw,36px);
-  background: var(--navy);
-  color: var(--gold);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Amiri', serif;
-  font-size: clamp(13px,2vw,17px);
-  font-weight: 700;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(11,37,69,0.2);
-}
-
-.section-title-text {
-  font-size: clamp(13px,2.3vw,16px);
-  font-weight: 700;
-  color: var(--navy);
-  flex: 1;
-}
-
-.section-title-text::after {
-  content: '';
-  display: block;
-  width: 30px;
-  height: 2px;
-  background: var(--gold);
-  margin-top: 3px;
-  border-radius: 1px;
-}
-
-.body-text {
-  font-size: clamp(12px,1.9vw,13.5px);
-  color: var(--text-mid);
-  line-height: 2.1;
-  text-align: justify;
-  margin-bottom: 10px;
-}
-
-.body-text strong { color: var(--navy); font-weight: 700; }
-
-/* Two-col cards */
-.two-col {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: clamp(10px, 2vw, 16px);
-  margin-top: 8px;
-}
-
-.col-card {
-  background: var(--warm);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--azure);
-  border-radius: 8px;
-  padding: clamp(12px,2vw,18px);
-  transition: box-shadow 0.25s, transform 0.25s;
-}
-
-.col-card:hover {
-  box-shadow: 0 6px 24px rgba(11,37,69,0.1);
-  transform: translateY(-2px);
-}
-
-.col-card.gold { border-top-color: var(--gold); }
-
-.col-card-title {
-  font-size: clamp(11.5px,1.8vw,13px);
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.col-card ul {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 10px;
-}
-
-.col-card ul li {
-  font-size: clamp(10.5px,1.6vw,12px);
-  color: var(--text-mid);
-  line-height: 1.95;
-  padding-right: 14px;
-  position: relative;
-}
-
-.col-card ul li::before {
-  content: '–';
-  position: absolute;
-  right: 0;
-  color: var(--azure);
-  font-weight: 700;
-}
-
-.link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: white;
-  border: 1px solid var(--sky);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: clamp(9.5px,1.5vw,11px);
-  color: var(--azure);
-  text-decoration: none;
-  direction: ltr;
-  unicode-bidi: embed;
-  transition: background 0.2s, color 0.2s;
-  word-break: break-all;
-}
-
-.link-pill:hover {
-  background: var(--azure);
-  color: white;
-  border-color: var(--azure);
-}
-
-.link-pill::before { content: '🔗'; font-size: 10px; }
-
-/* Sub-heading */
-.sub-heading {
-  font-size: clamp(12px,1.9vw,13.5px);
-  font-weight: 700;
-  color: var(--azure);
-  margin: 14px 0 8px;
-  padding-right: 12px;
-  border-right: 3px solid var(--gold);
-}
-
-/* Bullet list */
-.bullet-list {
-  list-style: none;
-  padding: 0;
-  margin: 6px 0 10px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 2px 16px;
-}
-
-.bullet-list li {
-  font-size: clamp(11px,1.7vw,12.5px);
-  color: var(--text-mid);
-  line-height: 1.9;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 3px 0;
-}
-
-.bullet-list li::before {
-  content: '◆';
-  color: var(--gold);
-  font-size: 7px;
-  margin-top: 7px;
-  flex-shrink: 0;
-}
-
-/* Single-col bullets */
-.bullet-list.single { grid-template-columns: 1fr; }
-
-/* ─── SIGN-OFF ────────────────────────────────────────────── */
-.signoff-section {
-  padding: clamp(16px,3vw,28px) clamp(20px,5vw,52px);
-  background: var(--warm);
-  border-top: 1.5px solid var(--border);
-  margin-top: clamp(16px,3vw,28px);
-}
-
-.signoff-salutation {
-  font-family: 'Amiri', serif;
-  font-size: clamp(13px,2vw,15px);
-  color: var(--text-mid);
-  font-style: italic;
-  margin-bottom: clamp(16px,3vw,24px);
-  opacity: 0.85;
-}
-
-.signoff-row {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: clamp(12px,3vw,24px);
-  flex-wrap: wrap-reverse;
-}
-
-.signoff-info { text-align: right; }
-
-.signoff-name {
-  font-family: 'Amiri', serif;
-  font-size: clamp(16px,2.8vw,20px);
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-
-.signoff-role {
-  font-size: clamp(10.5px,1.6vw,12px);
-  color: var(--text-soft);
-  line-height: 2;
-}
-
-.stamp {
-  width: clamp(72px,11vw,88px);
-  height: clamp(72px,11vw,88px);
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  flex-shrink: 0;
-  background: white;
-  box-shadow: 0 0 0 5px rgba(200,152,42,0.1), 0 4px 16px rgba(11,37,69,0.12);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s;
-}
-
-.stamp:hover { transform: rotate(5deg) scale(1.05); }
-
-.stamp::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px dashed rgba(200,152,42,0.5);
-  border-radius: 50%;
-}
-
-.stamp-brand {
-  font-family: 'Amiri', serif;
-  font-size: clamp(11px,1.8vw,14px);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.2;
-}
-
-.stamp-icon { font-size: clamp(14px,2.5vw,18px); margin: 2px 0; }
-
-.stamp-year {
-  font-size: clamp(7px,1.2vw,9px);
-  color: var(--text-soft);
-  line-height: 1.4;
-}
-
-/* ─── FOOTER ─────────────────────────────────────────────── */
-.footer {
-  background: var(--navy);
-  padding: clamp(12px,2vw,18px) clamp(20px,5vw,52px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  position: relative;
-  overflow: hidden;
-}
-
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 0; left: 0;
-  height: 2px;
-  background: linear-gradient(to left, var(--gold-light), var(--gold), var(--royal));
-}
-
-.footer-brand {
-  font-family: 'Amiri', serif;
-  font-size: clamp(13px,2.2vw,16px);
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.5px;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(10px,2vw,20px);
-  align-items: center;
-  justify-content: center;
-}
-
-.footer-links a {
-  color: rgba(255,255,255,0.6);
-  font-size: clamp(9px,1.4vw,10.5px);
-  text-decoration: none;
-  direction: ltr;
-  unicode-bidi: embed;
-  transition: color 0.2s;
-}
-
-.footer-links a:hover { color: var(--gold-light); }
-
-.footer-copy {
-  color: rgba(255,255,255,0.3);
-  font-size: clamp(8.5px,1.3vw,10px);
-}
-
-/* ─── RESPONSIVE ─────────────────────────────────────────── */
-@media (max-width: 540px) {
-  .stats-strip {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .stat-item:nth-child(4),
-  .stat-item:nth-child(5) {
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-
-  .heading-wrap { flex-direction: column; gap: 14px; }
-  .heading-text { min-width: 100%; text-align: center; }
-
-  .signoff-row { justify-content: center; flex-direction: column; align-items: center; }
-  .signoff-info { text-align: center; }
-
-  .footer { flex-direction: column; text-align: center; }
-  .footer-links { justify-content: center; }
-}
-
-@media (max-width: 380px) {
-  .stats-strip { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(5) { grid-column: 1 / -1; }
-}
-
-/* ─── PRINT ──────────────────────────────────────────────── */
-@media print {
-  body {
-    background: white;
-    padding: 0;
-  }
-  .page {
-    box-shadow: none;
-    border-radius: 0;
-    max-width: 100%;
-    animation: none;
-  }
-  .col-card, .stamp { page-break-inside: avoid; }
-}
-</style>
-</head>
-<body>
-
-<div class="page">
-
-  <!-- TOP GOLD BAND -->
-  <div class="top-band"></div>
-
-  <!-- MINISTRY BAR -->
-  <div class="ministry-bar">
-    <div class="doc-ref">
-      <span>الرقم: <b>–</b></span>
-      <span>التاريخ: <b>1446 هـ / 2026 م</b></span>
-      <span>الفصل الدراسي: <b>الثاني</b></span>
-    </div>
-    <div class="ministry-text">
-      <strong>وزارة التعليم – سلطنة عُمان</strong><br>
-      مديرية التعليم – شمال الباطنة
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <div class="header">
-
-    <div class="bismillah">بسم الله الرحمن الرحيم</div>
-
-    <div class="divider">
-      <div class="divider-line r"></div>
-      <div class="divider-gem"></div>
-      <div class="divider-line"></div>
-    </div>
-
-    <div class="heading-wrap">
-      <div class="heading-text">
-        <div class="label-chip">مذكرة تعريفية رسمية</div>
-        <div class="title-main">مشروع منصة ارتقِ للتعليم الرقمي</div>
-        <div class="title-sub">اللغة العربية – الصف الخامس الأساسي</div>
-        <div class="title-rule">
-          <div class="rule-line r"></div>
-          <span class="rule-center">✦</span>
-          <div class="rule-line"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2545" />
+    <meta
+      name="description"
+      content="الملف التعريفي لتجربة الأستاذ خليل البلوشي في تعليم اللغة العربية للصف الخامس وتطوير بيئة العمل والخدمات التعليمية الرقمية في سلطنة عُمان."
+    />
+    <meta
+      property="og:title"
+      content="من التعليم إلى الأثر | الأستاذ خليل البلوشي"
+    />
+    <meta
+      property="og:description"
+      content="تجربة تربوية تجمع المحتوى التعليمي، والتواصل مع الأسرة، وأدوات المعلم في هوية واحدة."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_OM" />
+    <meta property="og:url" content="https://omk811.github.io/khalil/" />
+    <title>من التعليم إلى الأثر | الأستاذ خليل البلوشي</title>
+    <link rel="icon" href="brand.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="ارتقِ — بداية الملف"
+          ><img src="brand.svg" width="48" height="48" alt="" /><span
+            ><strong>ارتقِ</strong><small>تجربة تربوية · أثر متجدد</small></span
+          ></a
+        >
+        <span class="header-credit">الأستاذ خليل البلوشي</span>
+        <div class="header-actions" hidden id="tools">
+          <button
+            class="button button-quiet"
+            id="reading"
+            type="button"
+            aria-pressed="false"
+          >
+            تكبير الخط
+          </button>
+          <button class="button button-outline" id="print" type="button">
+            طباعة الملف
+          </button>
         </div>
       </div>
-      <div class="heading-icon">
-        <span class="heading-icon-main">ارتقِ</span>
-        <span class="heading-icon-sub">منصة تعليمية</span>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- INFO TABLE -->
-  <div class="info-section">
-    <div class="info-grid">
-      <div class="info-cell">
-        <div class="info-cell-label">اسم المعلم</div>
-        <div class="info-cell-value">خليل البلوشي</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">المدرسة</div>
-        <div class="info-cell-value">مدرسة سعد بن معاذ للتعليم الأساسي</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">المديرية</div>
-        <div class="info-cell-value">تعليم شمال الباطنة</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">الصف المستهدف</div>
-        <div class="info-cell-value">الصف الخامس الأساسي – اللغة العربية</div>
-      </div>
-      <div class="info-cell full">
-        <div class="info-cell-label">المنصة الرئيسية</div>
-        <div class="info-cell-value">
-          <a href="https://omk811.github.io/khalil-albalushi/" target="_blank">omk811.github.io/khalil-albalushi</a>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="دليل الملف">
+        <p class="eyebrow sidebar-label">الملف التعريفي</p>
+        <nav class="section-nav" aria-label="أقسام الملف">
+          <a href="#vision" aria-current="location"
+            ><span>٠١</span> الفكرة والهوية</a
+          >
+          <a href="#services"><span>٠٢</span> الخدمات التعليمية</a>
+          <a href="#workplace"><span>٠٣</span> تطوير بيئة العمل</a>
+          <a href="#principles"><span>٠٤</span> معايير التجربة</a>
+          <a href="#impact"><span>٠٥</span> الأثر والشواهد</a>
+          <a href="#memo"><span>٠٦</span> المذكرة التعريفية</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="small-rule"></span>
+          <p>«من حاجات الصف تبدأ الفكرة، وبما ينفع الطالب تنمو.»</p>
+          <small>الأستاذ خليل البلوشي</small>
         </div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">قناة يوتيوب</div>
-        <div class="info-cell-value">
-          <a href="https://youtube.com/@teacherKhalil811" target="_blank">@teacherKhalil811</a>
-        </div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">المدوّنة</div>
-        <div class="info-cell-value">
-          <a href="https://omk811.blogspot.com" target="_blank">omk811.blogspot.com</a>
-        </div>
-      </div>
+        <a
+          class="sidebar-link"
+          href="https://omk811.github.io/school-portal/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >زيارة المحبرة <span aria-hidden="true">↗</span></a
+        >
+      </aside>
+      <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">سلطنة عُمان · تعليم اللغة العربية</p>
+            <h1 id="hero-title">من التعليم<br />إلى <span>الأثر.</span></h1>
+            <p class="hero-lead">تجربة معلّم، تنمو مع حاجات طلابه.</p>
+            <p class="hero-description">
+              أطوّر محتوى وأدوات رقمية تقرّب اللغة العربية من طالب الصف الخامس،
+              وتعين أسرته على المتابعة، وتمنح المعلّم وقتًا أكبر للتعليم.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#services"
+                >تعرّف إلى الخدمات <span aria-hidden="true">←</span></a
+              ><a class="text-link" href="#memo">قراءة المذكرة التعريفية</a>
+            </div>
+          </div>
+          <div class="identity-card">
+            <div class="identity-mark" aria-hidden="true">
+              خليل<span>البلوشي</span>
+            </div>
+            <span class="identity-rule"></span>
+            <p>الأستاذ خليل البلوشي</p>
+            <small
+              >معلم مجال أول · اللغة العربية<br />الصف الخامس الأساسي</small
+            >
+            <div class="identity-caption">شغفٌ بالتعليم، وعنايةٌ بالتفاصيل</div>
+          </div>
+          <div class="hero-foot">
+            <span>ملف تعريفي وتوثيقي للمبادرة</span
+            ><span
+              >تحديث المحتوى
+              <time datetime="2026-12-08">٨ ديسمبر ٢٠٢٦</time></span
+            >
+          </div>
+        </section>
+
+        <section
+          class="content-section"
+          id="vision"
+          aria-labelledby="vision-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠١</span>
+            <div>
+              <p class="eyebrow">الفكرة والهوية</p>
+              <h2 id="vision-title">تعليم قريب من الطالب</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            بدأت «ارتقِ» من شرح الدرس وتبسيطه، واتسعت التجربة لتشمل تنظيم
+            المتابعة، وتيسير التواصل، وتطوير أدوات العمل اليومي. يجمع هذه الجهود
+            هدف واحد: خدمة التعلّم بلغة واضحة وتجربة سهلة.
+          </p>
+          <div class="vision-grid">
+            <div>
+              <h3>للطالب</h3>
+              <p>شرح مبسّط، وتدريب تطبيقي، وفرصة للعودة إلى الدرس وفق حاجته.</p>
+            </div>
+            <div>
+              <h3>لولي الأمر</h3>
+              <p>
+                متابعة الملاحظات والمواعيد، والوصول إلى الموارد، وطرح الاستفسار
+                في سياقه.
+              </p>
+            </div>
+            <div>
+              <h3>للمعلّم</h3>
+              <p>
+                تنظيم العمل المتكرر وتسهيل إعداد المحتوى والمتابعة، مع بقاء
+                القرار التربوي بيده.
+              </p>
+            </div>
+          </div>
+          <p class="editorial-note">
+            هذه التجربة تحمل هوية الأستاذ خليل البلوشي، وتستمد اتجاهها من
+            الممارسة الصفية ومنهج اللغة العربية للصف الخامس في سلطنة عُمان.
+          </p>
+        </section>
+
+        <section
+          class="content-section"
+          id="services"
+          aria-labelledby="services-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠٢</span>
+            <div>
+              <p class="eyebrow">الخدمات التعليمية</p>
+              <h2 id="services-title">لكل حاجة، مساحة واضحة</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            مداخل مباشرة إلى التعلّم والمتابعة والتواصل؛ لكل مساحة دورها الذي
+            يسهّل الوصول إلى الخدمة المطلوبة.
+          </p>
+          <div class="service-grid">
+            <article class="service-card featured">
+              <div class="card-meta">
+                <span class="service-category">المتابعة والتواصل</span
+                ><span class="card-index" aria-hidden="true">٠١</span>
+              </div>
+              <h3>المحبرة</h3>
+              <p class="card-subtitle">صلة مستمرة بين الصف والأسرة</p>
+              <p>
+                ملاحظات دراسية منظّمة، وتعليقات تحت الموضوع نفسه، وجدول للحصص،
+                وتقويم للمهام والاختبارات والمراجعات.
+              </p>
+              <ul>
+                <li>البحث والتصفية للوصول إلى الملاحظة المطلوبة.</li>
+                <li>فصل تقويم المهام عن سيل الملاحظات اليومية.</li>
+                <li>واجهة متجاوبة ولوحة خاصة بإدارة المعلم.</li>
+              </ul>
+              <a
+                class="card-link"
+                href="https://omk811.github.io/school-portal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >الدخول إلى المحبرة <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="service-card">
+              <div class="card-meta">
+                <span class="service-category">التعلّم والتدريب</span
+                ><span class="card-index" aria-hidden="true">٠٢</span>
+              </div>
+              <h3>منصة ارتقِ</h3>
+              <p class="card-subtitle">الدرس أقرب، والتدريب أيسر</p>
+              <p>
+                مدخل إلى المحتوى التعليمي والأنشطة المساندة في اللغة العربية،
+                يساعد الطالب على مراجعة المهارة والتدرّب عليها.
+              </p>
+              <ul>
+                <li>موارد للنحو والإملاء والقراءة والنصوص الأدبية.</li>
+                <li>أنشطة تفاعلية تعين على الفهم والتطبيق.</li>
+                <li>مراجعة ذاتية إلى جانب التعلّم داخل الصف.</li>
+              </ul>
+              <a
+                class="card-link"
+                href="https://omk811.github.io/khalil-albalushi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >استكشاف ارتقِ <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="service-card">
+              <div class="card-meta">
+                <span class="service-category">الاستفسار والحوار</span
+                ><span class="card-index" aria-hidden="true">٠٣</span>
+              </div>
+              <h3>صندوق التواصل</h3>
+              <p class="card-subtitle">سؤال واضح، وحوار يمكن الرجوع إليه</p>
+              <p>
+                مساحة لطرح الأسئلة التعليمية وقراءة الردود ومتابعة الحوار، مع
+                إمكانية إرفاق الصور لتوضيح السؤال.
+              </p>
+              <ul>
+                <li>جمع السؤال والردود في محادثة واحدة.</li>
+                <li>البحث في الأسئلة المنشورة للاستفادة منها.</li>
+                <li>عرض ملائم للهاتف والتابلت والحاسوب.</li>
+              </ul>
+              <a
+                class="card-link"
+                href="https://omk811.github.io/info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >فتح صندوق التواصل <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="service-card">
+              <div class="card-meta">
+                <span class="service-category">الشرح والمراجعة</span
+                ><span class="card-index" aria-hidden="true">٠٤</span>
+              </div>
+              <h3>المدوّنة والدروس المرئية</h3>
+              <p class="card-subtitle">محتوى يبقى في متناول الطالب</p>
+              <p>
+                شروحات وتدريبات ومراجعات قابلة للعودة إليها، ومبادرة «في بساتين
+                النصوص» لتقريب النص الأدبي ومعانيه وجماله.
+              </p>
+              <ul>
+                <li>شرح المفردات والمعاني والأساليب والقيم.</li>
+                <li>تدريبات للاستعداد للاختبارات وفهم الأسئلة.</li>
+                <li>تنويع العرض بين القراءة والمشاهدة والتطبيق.</li>
+              </ul>
+              <div class="card-links">
+                <a
+                  class="card-link"
+                  href="https://omk811.blogspot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >زيارة المدوّنة <span aria-hidden="true">↗</span></a
+                ><a
+                  class="card-link"
+                  href="https://youtube.com/@teacherKhalil811"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >قناة يوتيوب <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </article>
+          </div>
+          <details class="resource-details">
+            <summary>موارد تعليمية مساندة</summary>
+            <div class="resource-links">
+              <a
+                href="https://omk811.github.io/Semester2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >أنشطة الفصل الثاني <span aria-hidden="true">↗</span></a
+              ><a
+                href="https://omk811.github.io/test1/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >منصة لغتي للشروحات المرئية <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </details>
+        </section>
+
+        <section
+          class="content-section"
+          id="workplace"
+          aria-labelledby="workplace-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠٣</span>
+            <div>
+              <p class="eyebrow">تطوير بيئة العمل</p>
+              <h2 id="workplace-title">
+                وقت أقل للتكرار، وعناية أكبر بالتعليم
+              </h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            امتد التطوير إلى الأدوات التي يستخدمها المعلم في الإعداد والتقويم
+            والتواصل، لتصبح التقنية عونًا في العمل اليومي.
+          </p>
+          <div class="work-list">
+            <article>
+              <span class="work-label">الإعداد والتنفيذ</span>
+              <div>
+                <h3>مساعد المعلم</h3>
+                <p>
+                  أداة مساندة للتحضير والمهام والاختبارات في المنصات التعليمية،
+                  تشمل استيراد الأسئلة من Excel ومعاينتها، ودعم الأسئلة متعددة
+                  الإجابات والتحقق بعد الحفظ. يراجع المعلم المحتوى ويعتمده قبل
+                  استخدامه.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="work-label">التقويم والمتابعة</span>
+              <div>
+                <h3>بصيرة</h3>
+                <p>
+                  تنظيم التقويم المستمر وإعداد تقرير الطالب، مع البحث في السجلات
+                  وتحرير الوصف التربوي؛ لتوضيح مواطن القوة وما يحتاج إلى تعزيز
+                  في مادة اللغة العربية.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="work-label">التنظيم اليومي</span>
+              <div>
+                <h3>لوحة المعلم في المحبرة</h3>
+                <p>
+                  إدارة الملاحظات والردود والمواعيد من مساحة مخصصة، وتنظيم
+                  المتابعة بحسب الشعبة، وإبقاء بيانات التواصل الخاصة ضمن نطاق
+                  المعلم المخوّل.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="quiet-callout">
+            <strong>الهوية تبدأ من الحاجة.</strong>
+            <p>
+              أختار التطوير الذي يحل مشكلة فعلية في الصف أو في عمل المعلم،
+              وأحافظ على بساطة الأدوات ووضوحها بدل تكديس الخيارات.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="content-section"
+          id="principles"
+          aria-labelledby="principles-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠٤</span>
+            <div>
+              <p class="eyebrow">معايير التجربة</p>
+              <h2 id="principles-title">جودة المحتوى وسهولة الانتفاع</h2>
+            </div>
+          </div>
+          <div class="principles-grid">
+            <article>
+              <span aria-hidden="true">أ</span>
+              <h3>مرجعية تربوية واضحة</h3>
+              <p>
+                بناء التدريبات والاختبارات وفق المخرجات والمواصفات المعتمدة، مع
+                صياغة مناسبة للصف الخامس ونماذج إجابة واضحة.
+              </p>
+            </article>
+            <article>
+              <span aria-hidden="true">ب</span>
+              <h3>قراءة مريحة</h3>
+              <p>
+                خط عربي واضح، ومساحات هادئة، وتنقل مختصر يتناسب مع الهاتف
+                والتابلت والحاسوب.
+              </p>
+            </article>
+            <article>
+              <span aria-hidden="true">ج</span>
+              <h3>خصوصية في المتابعة</h3>
+              <p>
+                عدم تضمين أسماء الطلبة أو درجاتهم أو أرقام أولياء الأمور في هذا
+                الملف العام، وحصر البيانات الخاصة في أدوات المتابعة المخوّلة.
+              </p>
+            </article>
+            <article>
+              <span aria-hidden="true">د</span>
+              <h3>تحسين قابل للمراجعة</h3>
+              <p>
+                مراجعة الملاحظات والأعطال وتجربة الاستخدام، وتطوير الخدمة
+                تدريجيًا بناءً على الحاجة ونتائج التجربة.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="content-section"
+          id="impact"
+          aria-labelledby="impact-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠٥</span>
+            <div>
+              <p class="eyebrow">الأثر والشواهد</p>
+              <h2 id="impact-title">خدمات موثّقة، وأثر يُقاس</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            تتيح الخدمات شواهد على العمل المنفّذ. أمّا تحسّن التحصيل أو توفير
+            الوقت، فيحتاج إلى قياس ومقارنة قبل عرضه بوصفه نتيجة محققة.
+          </p>
+          <div
+            class="table-wrap"
+            role="region"
+            aria-label="شواهد التطوير ومؤشرات قياس الأثر"
+            tabindex="0"
+          >
+            <table>
+              <caption>
+                ما الذي طُوّر؟ وكيف نتابع فائدته؟
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">مجال التطوير</th>
+                  <th scope="col">الشاهد المتاح</th>
+                  <th scope="col">مؤشر مقترح للقياس</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">التواصل مع الأسرة</th>
+                  <td>الملاحظات وتعليقاتها وصندوق التواصل</td>
+                  <td>زمن الاستجابة ونسبة الاستفسارات التي اكتملت متابعتها</td>
+                </tr>
+                <tr>
+                  <th scope="row">تنظيم المواعيد</th>
+                  <td>تقويم المهام وجدول الحصص في المحبرة</td>
+                  <td>انتظام إنجاز المهام في موعدها خلال فترة محددة</td>
+                </tr>
+                <tr>
+                  <th scope="row">تيسير التعلّم</th>
+                  <td>التدريبات والشروحات والموارد المنشورة</td>
+                  <td>مقارنة أداء الطالب في مهارة محددة قبل التدريب وبعده</td>
+                </tr>
+                <tr>
+                  <th scope="row">مساندة المعلم</th>
+                  <td>مساعد المعلم وتقارير بصيرة</td>
+                  <td>زمن إنجاز المهمة ودقة المخرجات بعد مراجعتها</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="editorial-note">
+            المؤشرات الواردة مقترحات للتوثيق في «إجادة»، وليست نتائج إحصائية أو
+            اعتمادًا رسميًا. تُراجع الشواهد وتُحجب بيانات الطلبة قبل مشاركتها.
+          </p>
+        </section>
+
+        <section
+          class="content-section memo-section"
+          id="memo"
+          aria-labelledby="memo-title"
+        >
+          <div class="section-heading">
+            <span class="section-number">٠٦</span>
+            <div>
+              <p class="eyebrow">للعرض والتوثيق المهني</p>
+              <h2 id="memo-title">المذكرة التعريفية</h2>
+            </div>
+          </div>
+          <article class="memo">
+            <p class="bismillah">بسم الله الرحمن الرحيم</p>
+            <p class="memo-subject">
+              <strong
+                >الموضوع: التعريف بتجربة تطوير بيئة العمل والخدمات التعليمية
+                الرقمية</strong
+              >
+            </p>
+            <p>السلام عليكم ورحمة الله وبركاته،</p>
+            <p>
+              أقدّم هذه التجربة بصفتي معلم مجال أول لمادة اللغة العربية للصف
+              الخامس الأساسي في مدرسة سعد بن معاذ للتعليم الأساسي، انطلاقًا من
+              الممارسة الصفية والحاجة إلى تطوير خدمات تعليمية تساند الطالب
+              وأسرته، وتيسّر عمل المعلم.
+            </p>
+            <p>
+              تجمع التجربة بين منصة «ارتقِ» ومحتوى المدوّنة والدروس المرئية،
+              و«المحبرة» لتنظيم المتابعة والمواعيد والتواصل، و«صندوق التواصل»
+              للاستفسارات التعليمية، إلى جانب تطوير أدوات مساندة تشمل «مساعد
+              المعلم» و«بصيرة».
+            </p>
+            <p>
+              يتمثل هدفها في تسهيل الوصول إلى المحتوى، وتنظيم متابعة التعلّم،
+              وتقليل تكرار الإجراءات، مع العناية بوضوح العرض وخصوصية البيانات
+              ومراجعة المحتوى تربويًا.
+            </p>
+            <p>
+              وأتطلع إلى دراسة التجربة وتقديم التغذية الراجعة بشأنها، والنظر في
+              توثيق الأعمال والشواهد المناسبة ضمن منظومة «إجادة»، وقياس أثرها
+              بمؤشرات واضحة خلال فترة متابعة محددة.
+            </p>
+            <p>وتفضّلوا بقبول فائق الاحترام والتقدير.</p>
+            <div class="signature">
+              <strong>الأستاذ خليل البلوشي</strong
+              ><span>معلم مجال أول · اللغة العربية</span
+              ><span>مدرسة سعد بن معاذ للتعليم الأساسي · شمال الباطنة</span>
+            </div>
+          </article>
+          <div class="memo-actions" hidden id="memo-tools">
+            <button class="button button-navy" type="button" id="copy-memo">
+              نسخ نص المذكرة</button
+            ><span
+              class="status"
+              id="copy-status"
+              role="status"
+              aria-live="polite"
+            ></span>
+          </div>
+        </section>
+        <footer class="footer">
+          <a href="#top" class="footer-brand"
+            >ارتقِ <span>بالتعليم نصنع الأثر</span></a
+          >
+          <p>
+            إعداد وتطوير الأستاذ خليل البلوشي<br /><small
+              >اللغة العربية · الصف الخامس الأساسي · سلطنة عُمان</small
+            >
+          </p>
+          <a
+            href="https://omk811.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >المدوّنة التعليمية <span aria-hidden="true">↗</span></a
+          >
+        </footer>
+      </main>
     </div>
-  </div>
-
-  <!-- STATS -->
-  <div class="stats-section">
-    <div class="stats-strip">
-      <div class="stat-item">
-        <span class="stat-num">٧+</span>
-        <span class="stat-label">ألعاب تفاعلية</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">١٠+</span>
-        <span class="stat-label">درس مرئي</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">٣</span>
-        <span class="stat-label">محاور تعليمية</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">٢</span>
-        <span class="stat-label">فصلان دراسيان</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">٣</span>
-        <span class="stat-label">منصات رقمية</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- BODY -->
-  <div class="body-section">
-
-    <!-- S1: نبذة -->
-    <div class="section-block">
-      <div class="section-header">
-        <div class="section-num">١</div>
-        <div class="section-title-text">نبذة عن المشروع</div>
-      </div>
-      <p class="body-text">
-        <strong>منصة ارتقِ</strong> بيئةٌ تعليمية رقمية متكاملة، أنشأها المعلم خليل البلوشي بهدف رفع مستوى الطلبة في مادة اللغة العربية، عبر دمج أساليب التعلّم الحديث مع المنهج العُماني المعتمد. تُقدِّم المنصة شروحات تفاعلية وألعاباً تعليمية وفيديوهات توضيحية، في بيئة رقمية سلسة الاستخدام، متاحةً للطلبة وأولياء الأمور على مدار الساعة — دون الحاجة إلى تسجيل دخول أو برامج إضافية.
-      </p>
-    </div>
-
-    <!-- S2: مكونات -->
-    <div class="section-block">
-      <div class="section-header">
-        <div class="section-num">٢</div>
-        <div class="section-title-text">مكونات المنصة</div>
-      </div>
-      <div class="two-col">
-        <div class="col-card">
-          <div class="col-card-title">📚 منصة ارتقِ التفاعلية</div>
-          <ul>
-            <li>شروحات نحوية وإملائية وأدبية تفاعلية</li>
-            <li>أكثر من ٧ ألعاب تعليمية متنوعة</li>
-            <li>تدريبات الترقيم والإملاء</li>
-            <li>تغطية كاملة للفصل الثاني</li>
-          </ul>
-          <a href="https://omk811.github.io/Semester2/" target="_blank" class="link-pill">omk811.github.io/Semester2</a>
-        </div>
-        <div class="col-card gold">
-          <div class="col-card-title">🎬 منصة لغتي – الشروحات المرئية</div>
-          <ul>
-            <li>أكثر من ١٠ دروس مسجّلة بجودة عالية</li>
-            <li>تغطية الفصلين الأول والثاني</li>
-            <li>أسلوب مبسّط يناسب الطلبة وأسرهم</li>
-            <li>نحو وصرف وإملاء</li>
-          </ul>
-          <a href="https://omk811.github.io/test1/index.html" target="_blank" class="link-pill">omk811.github.io/test1</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- S3: المحاور -->
-    <div class="section-block">
-      <div class="section-header">
-        <div class="section-num">٣</div>
-        <div class="section-title-text">المحاور التعليمية والأثر</div>
-      </div>
-      <div class="two-col">
-        <div class="col-card">
-          <div class="col-card-title">📖 المحاور المشمولة</div>
-          <ul class="bullet-list single" style="display:block;">
-            <li>النحو: كان وأخواتها، إن وأخواتها.</li>
-            <li>الإملاء: علامة التنصيص، الفاصلة المنقوطة، الألف اللينة</li>
-            <li>النصوص الأدبية وفهم المقروء</li>
-            <li>علامات الترقيم وتوظيفها</li>
-          </ul>
-        </div>
-        <div class="col-card gold">
-          <div class="col-card-title">🌟 الأثر التعليمي</div>
-          <ul class="bullet-list single" style="display:block;">
-            <li>رفع مستوى مشاركة الطلبة وتحفيزهم</li>
-            <li>تعزيز التواصل مع أولياء الأمور</li>
-            <li>إتاحة التعلم خارج أوقات الدراسة</li>
-            <li>بناء مجتمع تعليمي رقمي نشط</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- S4: الطلب -->
-    <div class="section-block">
-      <div class="section-header">
-        <div class="section-num">٤</div>
-        <div class="section-title-text">الطلب والمبادرة</div>
-      </div>
-      <p class="body-text">
-        يُقدِّم المعلم <strong>خليل البلوشي</strong> هذه المذكرة للتعريف بمبادرته واعتمادها ضمن منظومة <strong>إجادة</strong> للتقييم المهني، ويأمل في:
-      </p>
-      <ul class="bullet-list single">
-        <li>الاطلاع على المنصة وتقييمها نموذجاً للتحوّل الرقمي في تدريس اللغة العربية</li>
-        <li>دعم تطوير المنصة وتوسيع نطاقها لتشمل صفوفاً ومدارس أخرى</li>
-        <li>توثيق التجربة ضمن مبادرات التعليم الرقمي في المحافظة والوزارة</li>
-        <li>توفير التوجيه والإرشاد لرفع مستوى المحتوى وإثرائه</li>
-      </ul>
-    </div>
-
-  </div>
-
-  <!-- SIGN-OFF -->
-  <div class="signoff-section">
-    <p class="signoff-salutation">وتقبّلوا فائق الاحترام والتقدير،</p>
-    <div class="signoff-row">
-      <div class="stamp">
-        <span class="stamp-brand">منصة<br>ارتقِ</span>
-        <span class="stamp-icon">✦</span>
-        <span class="stamp-year">2025 / 2026<br>عُمان</span>
-      </div>
-      <div class="signoff-info">
-        <div class="signoff-name">/ خليل البلوشي</div>
-        <div class="signoff-role">
-          معلم اللغة العربية – الصف الخامس الأساسي<br>
-          مدرسة سعد بن معاذ للتعليم الأساسي<br>
-          مديرية تعليم شمال الباطنة – سلطنة عُمان
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="footer-copy">© 2025 / 2026 جميع الحقوق محفوظة</div>
-    <div class="footer-links">
-      <a href="https://omk811.blogspot.com" target="_blank">omk811.blogspot.com</a>
-      <a href="https://omk811.github.io/khalil-albalushi/" target="_blank">omk811.github.io/khalil-albalushi</a>
-      <a href="https://youtube.com/@teacherKhalil811" target="_blank">@teacherKhalil811</a>
-    </div>
-    <div class="footer-brand">منصة ارتقِ</div>
-  </div>
-
-</div><!-- /.page -->
-
-</body>
+  </body>
 </html>
