@@ -8,12 +8,14 @@ categories={c['id']:c for c in data['categories']}
 number=lambda n:str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
 def project_count(n):
     return 'لا مشاريع حاليًا' if n==0 else 'مشروع واحد' if n==1 else 'مشروعان' if n==2 else f'{number(n)} مشاريع' if n<=10 else f'{number(n)} مشروعًا'
+def source_date(s):
+    return f"آخر تحديث {s['updated']}" if s.get("updated") else f"مراجعة الشاهد {s['reviewed']}"
 def source_list(sources):
-    return '<ul class="sources">'+''.join(f'<li><a href="{s["url"]}" target="_blank" rel="noopener noreferrer">{e(s["title"])}<span aria-hidden="true">↗</span></a><small><bdi>{e(s.get("label",s["repo"]))}</bdi> · آخر تحديث {s["updated"]}</small></li>' for s in sources)+'</ul>'
+    return '<ul class="sources">'+''.join(f'<li><a href="{s["url"]}" target="_blank" rel="noopener noreferrer">{e(s["title"])}<span aria-hidden="true">↗</span></a><small><bdi>{e(s.get("label",s["repo"]))}</bdi> · {source_date(s)}</small></li>' for s in sources)+'</ul>'
 summary=''.join(f'<button class="category {c["color"]}" data-category="{c["id"]}" aria-pressed="false"><span class="category-number">{number(i+1)}</span><strong>{c["title"]}</strong><span>{c["description"]}</span><small>{project_count(sum(c["id"] in p["categories"] for p in data["projects"]))}<b aria-hidden="true">↙</b></small></button>' for i,c in enumerate(data['categories']))
 cards=[]
 for i,p in enumerate(data['projects']):
-    years=sorted({s[k][:4] for s in p['sources'] for k in ['created','updated']})
+    years=sorted({s[k][:4] for s in p['sources'] for k in ['created','updated','reviewed'] if s.get(k)})
     search=e(' '.join([p['title'],p['subtitle'],p['achievement']]+[m['title'] for m in p.get('components',[])]+[s['title']+' '+s['repo'] for s in p['sources']]),quote=True)
     tags=''.join(f'<span class="tag {categories[c]["color"]}">{categories[c]["title"]}</span>' for c in p['categories'])
     components=p.get('components',[])

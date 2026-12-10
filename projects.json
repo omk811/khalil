@@ -50,6 +50,31 @@
       ]
     },
     {
+      "id": "teacher-assistant",
+      "title": "مساعد المعلم",
+      "category": "work",
+      "categories": [
+        "work",
+        "productivity",
+        "service"
+      ],
+      "subtitle": "أداة مساندة للعمل في منصة نور والبوابة التعليمية",
+      "achievement": "طوّرت مساعد المعلم لتيسير تعبئة التحضير الإلكتروني، والعمل على المهام والاختبارات، واستيراد الأسئلة والدرجات من Excel، مع معاينة البيانات ومراجعتها والتحقق من التعبئة.",
+      "benefit": "تقليل تكرار الإدخال اليدوي وتيسير إعداد المحتوى ورصد الدرجات، مع بقاء المراجعة والاعتماد بيد المعلم.",
+      "metric": "زمن إنجاز التحضير والرصد ودقة مطابقة البيانات بعد المراجعة.",
+      "website": "https://addons.mozilla.org/en-US/firefox/addon/khalil-albalushi/",
+      "sources": [
+        {
+          "repo": "teacher-assistant-firefox",
+          "label": "مساعد المعلم — متجر Firefox",
+          "kind": "store",
+          "title": "صفحة مساعد المعلم في متجر إضافات Firefox",
+          "url": "https://addons.mozilla.org/en-US/firefox/addon/khalil-albalushi/",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
       "id": "irtiqi",
       "title": "منصة ارتقِ التعليمية",
       "category": "productivity",

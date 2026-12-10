@@ -34,6 +34,9 @@
     $('empty').hidden = count > 0;
     $('year-note').hidden = year === 'all';
   };
+  const sourceDateText = source => source.created && source.updated
+    ? `${source.kind === 'site' ? 'إنشاء الموقع' : 'إنشاء المستودع'}: ${source.created}؛ آخر تحديث: ${source.updated}`
+    : `مراجعة الشاهد: ${source.reviewed}`;
   const plainText = p => [
     `عنوان الإنجاز: ${p.title}`,
     'إعداد وتطوير: الأستاذ خليل البلوشي',
@@ -45,7 +48,7 @@
     'فترة التنفيذ الفعلية ونتائج القياس: تُستكمل بعد التحقق.',
     ...(p.components ? ['مكونات المشروع (موارد تابعة وليست إنجازات مستقلة):', ...p.components.map(m => m.title)] : []),
     'الشواهد:',
-    ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\n${s.kind === "site" ? "إنشاء الموقع" : "إنشاء المستودع"}: ${s.created}؛ آخر تحديث: ${s.updated}`),
+    ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\n${sourceDateText(s)}`),
     'تاريخ مراجعة السجل: 2026-12-10. التصنيف مقترح ولا يمثل اعتمادًا رسميًا من إجادة.'
   ].join('\n\n');
   const node = (tag, text, className) => {
@@ -74,7 +77,7 @@
     p.sources.forEach(source => {
       const item = node('li');
       const link = node('a', source.title); link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      item.append(link, node('small', `إنشاء: ${source.created} · آخر تحديث: ${source.updated}${source.note ? ' · ' + source.note : ''}`));
+      item.append(link, node('small', `${sourceDateText(source)}${source.note ? ' · ' + source.note : ''}`));
       list.append(item);
     });
     content.append(list);
