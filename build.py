@@ -14,7 +14,7 @@ summary=''.join(f'<button class="category {c["color"]}" data-category="{c["id"]}
 cards=[]
 for i,p in enumerate(data['projects']):
     years=sorted({s[k][:4] for s in p['sources'] for k in ['created','updated']})
-    search=e(' '.join([p['title'],p['subtitle'],p['achievement']]+[s['title']+' '+s['repo'] for s in p['sources']]),quote=True)
+    search=e(' '.join([p['title'],p['subtitle'],p['achievement']]+[m['title'] for m in p.get('components',[])]+[s['title']+' '+s['repo'] for s in p['sources']]),quote=True)
     tags=''.join(f'<span class="tag {categories[c]["color"]}">{categories[c]["title"]}</span>' for c in p['categories'])
     components=p.get('components',[])
     if components:
