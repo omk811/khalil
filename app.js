@@ -8,6 +8,7 @@
   const categoryButtons = [...document.querySelectorAll('.category')];
   const dialog = $('achievement-dialog');
   const number = n => new Intl.NumberFormat('ar-OM').format(n);
+  const projectCount = n => n === 0 ? 'لا مشاريع مطابقة' : n === 1 ? 'مشروع رئيسي واحد' : n === 2 ? 'مشروعان رئيسيان' : `${number(n)} مشاريع رئيسية`;
   const normalize = s => s.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase();
   let selected;
   let toastTimer;
@@ -20,27 +21,29 @@
     const query = normalize($('search').value.trim());
     const category = $('category').value;
     const year = $('year').value;
-    let count = 0, sources = 0;
+    let count = 0;
     cards.forEach(card => {
-      const visible = (category === 'all' || card.dataset.category === category)
+      const visible = (category === 'all' || card.dataset.category.split(' ').includes(category))
         && (year === 'all' || card.dataset.years.split(' ').includes(year))
         && normalize(card.dataset.search).includes(query);
       card.hidden = !visible;
-      if (visible) { count++; sources += projects.get(card.id).sources.length; }
+      if (visible) count++;
     });
     categoryButtons.forEach(button => button.setAttribute('aria-pressed', String(category === button.dataset.category)));
-    $('result-count').textContent = `${number(count)} إنجازًا · ${number(sources)} شاهد من GitHub`;
+    $('result-count').textContent = projectCount(count);
     $('empty').hidden = count > 0;
     $('year-note').hidden = year === 'all';
   };
   const plainText = p => [
     `عنوان الإنجاز: ${p.title}`,
     'إعداد وتطوير: الأستاذ خليل البلوشي',
-    `نوع الإنجاز المقترح: ${categories.get(p.category)}`,
+    `نطاق السجل: ${data.scope}`,
+    `مجالات إجادة المقترحة: ${p.categories.map(id => categories.get(id)).join("، ")}`,
     `وصف العمل المنفّذ: ${p.achievement}`,
     `الفائدة المستهدفة: ${p.benefit}`,
     `مؤشر مقترح لقياس الأثر: ${p.metric}`,
     'فترة التنفيذ الفعلية ونتائج القياس: تُستكمل بعد التحقق.',
+    ...(p.components ? ['مكونات المشروع (موارد تابعة وليست إنجازات مستقلة):', ...p.components.map(m => m.title)] : []),
     'الشواهد:',
     ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\nإنشاء المستودع: ${s.created}؛ آخر تحديث: ${s.updated}`),
     'تاريخ مراجعة السجل: 2026-12-10. التصنيف مقترح ولا يمثل اعتمادًا رسميًا من إجادة.'
@@ -58,8 +61,15 @@
     const title = node('h2', p.title); title.id = 'dialog-title';
     content.append(title);
     const fields = node('dl');
-    [ ['إعداد وتطوير', 'الأستاذ خليل البلوشي'], ['نوع الإنجاز المقترح', categories.get(p.category)], ['العمل المنفّذ', p.achievement], ['الفائدة المستهدفة', p.benefit], ['مؤشر مقترح لقياس الأثر', p.metric], ['فترة التنفيذ ونتائج القياس', 'تُستكمل بعد التحقق؛ تواريخ المستودعات أدناه ليست بديلًا عن فترة التنفيذ الفعلية.'] ].forEach(([label,value]) => fields.append(node('dt', label), node('dd', value)));
-    content.append(fields, node('h3', 'الشواهد الرقمية'));
+    [ ['إعداد وتطوير', 'الأستاذ خليل البلوشي'], ['نطاق السجل', data.scope], ['مجالات إجادة المقترحة', p.categories.map(id => categories.get(id)).join('، ')], ['العمل المنفّذ', p.achievement], ['الفائدة المستهدفة', p.benefit], ['مؤشر مقترح لقياس الأثر', p.metric], ['فترة التنفيذ ونتائج القياس', 'تُستكمل بعد التحقق؛ تواريخ المستودعات أدناه ليست بديلًا عن فترة التنفيذ الفعلية.'] ].forEach(([label,value]) => fields.append(node('dt', label), node('dd', value)));
+    content.append(fields);
+    if(p.components) {
+      content.append(node('h3', 'مكونات المشروع'));
+      const components = node('ul');
+      p.components.forEach(m => components.append(node('li', m.title)));
+      content.append(components, node('p', 'تُحتسب هذه الموارد ضمن مشروع ارتقِ مرة واحدة.', 'classification-note'));
+    }
+    content.append(node('h3', 'الشواهد الرقمية'));
     const list = node('ul', '', 'sources');
     p.sources.forEach(source => {
       const item = node('li');

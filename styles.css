@@ -854,3 +854,5 @@ display:none!important}
 body:has(dialog[open]){
 overflow:visible}
 }
+
+.project-tags{display:flex;flex-wrap:wrap;gap:5px}.card-top{gap:12px;align-items:start}.components{background:#f4f6f1;padding:16px;border-radius:6px;margin:18px 0}.components strong{font-size:.8rem}.components p{font-size:.72rem;color:var(--muted);margin:5px 0 12px}.components ul{padding-right:18px;columns:2;margin:0;font-size:.7rem;line-height:1.9}.components li{break-inside:avoid}.resource-group{margin-right:12px}.resource-group summary{font-size:.72rem}.project .index{flex-shrink:0}@media(max-width:400px){.components ul{columns:1}}
