@@ -1,0 +1,963 @@
+{
+  "reviewed": "2026-12-10",
+  "owner": "الأستاذ خليل البلوشي",
+  "inventoryCount": 104,
+  "categories": [
+    {
+      "id": "work",
+      "title": "تطوير بيئة العمل",
+      "description": "أدوات تنظّم الإجراءات اليومية وتساند المتابعة وإدارة الحصة.",
+      "color": "navy"
+    },
+    {
+      "id": "productivity",
+      "title": "رفع الإنتاجية",
+      "description": "دروس وتدريبات تعين على إعداد التعلّم وتنفيذه ومراجعته.",
+      "color": "teal"
+    },
+    {
+      "id": "service",
+      "title": "تحسين جودة الخدمات",
+      "description": "خدمات أوضح للطالب والأسرة، وتواصل ومتابعة أكثر تنظيمًا.",
+      "color": "blue"
+    },
+    {
+      "id": "cost",
+      "title": "تخفيض التكلفة",
+      "description": "إعادة استخدام الموارد الرقمية وتقليل الحاجة إلى تكرار الإعداد والطباعة؛ الأثر المالي يحتاج إلى قياس.",
+      "color": "gold"
+    }
+  ],
+  "projects": [
+    {
+      "id": "mahbara",
+      "title": "المحبرة",
+      "category": "service",
+      "subtitle": "متابعة التعلّم والتواصل مع الأسرة",
+      "achievement": "طوّرت منصة تجمع الملاحظات الدراسية وتعليقاتها وتقويم المهام وجدول الحصص، مع مساحة خاصة لإدارة المعلم.",
+      "benefit": "تيسير الوصول إلى الملاحظات والمواعيد ومتابعة الاستفسار في سياقه.",
+      "metric": "زمن الاستجابة للاستفسارات واكتمال متابعة المهام.",
+      "sources": [
+        {
+          "repo": "school-portal",
+          "title": "المحبرة",
+          "url": "https://github.com/omk811/school-portal",
+          "created": "2026-03-02",
+          "updated": "2026-12-09"
+        },
+        {
+          "repo": "oman",
+          "title": "المحبرة",
+          "url": "https://github.com/omk811/oman",
+          "created": "2025-09-21",
+          "updated": "2026-03-06",
+          "note": "نسخة تجريبية"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "بوابة نتائج الطلاب",
+      "category": "service",
+      "subtitle": "عرض النتائج ومراجعة التقويم",
+      "achievement": "طوّرت بوابة لعرض نتائج الطلاب ومراجعة الدرجات وإخراج التقارير بما يساند المتابعة التربوية.",
+      "benefit": "توضيح مستوى الطالب وتيسير مراجعة درجاته.",
+      "metric": "زمن إعداد التقرير وعدد المراجعات المكتملة.",
+      "sources": [
+        {
+          "repo": "marksno",
+          "title": "بوابة نتائج الطلاب",
+          "url": "https://github.com/omk811/marksno",
+          "created": "2025-09-05",
+          "updated": "2026-12-08"
+        },
+        {
+          "repo": "student-results",
+          "title": "بوابة نتائج الطلاب",
+          "url": "https://github.com/omk811/student-results",
+          "created": "2025-09-05",
+          "updated": "2026-05-14",
+          "note": "نسخة سابقة متوقفة"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "بوابة سعد الرقمية",
+      "category": "work",
+      "subtitle": "تنظيم العمل المدرسي",
+      "achievement": "طوّرت بوابة لتنظيم الجداول والحصص والاحتياط والحضور والجاهزية، مع أدوات إدارية للمراقبة الامتحانية.",
+      "benefit": "جمع إجراءات مدرسية متفرقة في مسارات واضحة.",
+      "metric": "زمن إعداد الجدول وعدد التعارضات بعد المراجعة.",
+      "sources": [
+        {
+          "repo": "saad",
+          "title": "البوابة الرقمية لمدرسة سعد",
+          "url": "https://github.com/omk811/saad",
+          "created": "2026-09-28",
+          "updated": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "behavior",
+      "title": "رصد السلوكيات والتحصيل",
+      "category": "work",
+      "subtitle": "تنظيم المتابعة التربوية",
+      "achievement": "طوّرت نظامًا لتوثيق السلوكيات والمتابعة التحصيلية، وتصفية السجلات وإعداد تقارير الطالب.",
+      "benefit": "توحيد السجلات وتيسير متابعة الإجراءات التربوية.",
+      "metric": "اكتمال التقارير وزمن استرجاع سجل الطالب.",
+      "sources": [
+        {
+          "repo": "SBT",
+          "title": "نظام رصد السلوكيات الطلابية",
+          "url": "https://github.com/omk811/SBT",
+          "created": "2026-02-12",
+          "updated": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "صندوق التواصل",
+      "category": "service",
+      "subtitle": "الاستفسارات التعليمية",
+      "achievement": "طوّرت مساحة للأسئلة والردود وإرفاق الصور والبحث في النقاشات التعليمية.",
+      "benefit": "تيسير طرح السؤال ومتابعة إجابته والرجوع إليها.",
+      "metric": "زمن الرد ونسبة الاستفسارات المكتملة.",
+      "sources": [
+        {
+          "repo": "info",
+          "title": "صندوق التواصل — الأستاذ خليل البلوشي",
+          "url": "https://github.com/omk811/info",
+          "created": "2025-11-14",
+          "updated": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "qar",
+      "title": "منصة التواصل المدرسي",
+      "category": "service",
+      "subtitle": "خدمات التواصل في المدرسة",
+      "achievement": "أعددت منصة للتواصل المدرسي مع توثيق يشرح المشروع وخدماته.",
+      "benefit": "تنظيم التواصل وتوضيح الخدمات للمستفيدين.",
+      "metric": "اكتمال متابعة الرسائل ووضوح مسار الخدمة.",
+      "sources": [
+        {
+          "repo": "the-qar",
+          "title": "منصة التواصل المدرسي — مدرسة ذي قار للتعليم الأساسي",
+          "url": "https://github.com/omk811/the-qar",
+          "created": "2026-03-16",
+          "updated": "2026-04-17"
+        },
+        {
+          "repo": "a1",
+          "title": "منصة التواصل المدرسي — توثيق المشروع",
+          "url": "https://github.com/omk811/a1",
+          "created": "2026-04-01",
+          "updated": "2026-04-17",
+          "note": "توثيق المشروع"
+        }
+      ]
+    },
+    {
+      "id": "portals",
+      "title": "منصات تجميع الدروس",
+      "category": "cost",
+      "subtitle": "إعادة استخدام الموارد التعليمية",
+      "achievement": "أعددت مداخل موحدة للدروس والأنشطة بحسب الفصل والمحور، مع أدلة وروابط للمحتوى.",
+      "benefit": "إتاحة إعادة استخدام الموارد المنشورة وتقليل الحاجة إلى تكرار إعدادها وطباعتها.",
+      "metric": "عدد الموارد المعاد استخدامها ومقارنة الطباعة قبل الاستخدام وبعده.",
+      "sources": [
+        {
+          "repo": "khalil-albalushi",
+          "title": "منصة ارتقِ",
+          "url": "https://github.com/omk811/khalil-albalushi",
+          "created": "2026-02-10",
+          "updated": "2026-10-09"
+        },
+        {
+          "repo": "a",
+          "title": "منصة ارتقِ",
+          "url": "https://github.com/omk811/a",
+          "created": "2026-06-26",
+          "updated": "2026-11-28"
+        },
+        {
+          "repo": "Semester1",
+          "title": "الفصل الأول",
+          "url": "https://github.com/omk811/Semester1",
+          "created": "2026-08-31",
+          "updated": "2026-11-28"
+        },
+        {
+          "repo": "Semester2",
+          "title": "الفصل الثاني",
+          "url": "https://github.com/omk811/Semester2",
+          "created": "2026-01-05",
+          "updated": "2026-11-28"
+        },
+        {
+          "repo": "Chapter5",
+          "title": "دروس تفاعلية",
+          "url": "https://github.com/omk811/Chapter5",
+          "created": "2026-02-24",
+          "updated": "2026-02-24"
+        },
+        {
+          "repo": "K",
+          "title": "دليل دروس الصف الخامس",
+          "url": "https://github.com/omk811/K",
+          "created": "2025-12-08",
+          "updated": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "title": "التعلّم المرئي وعن بُعد",
+      "category": "productivity",
+      "subtitle": "تنظيم الشرح والوصول إلى الدرس",
+      "achievement": "أعددت مداخل للدروس المرئية والتعلّم عن بُعد ومجتمعات الصف الخامس.",
+      "benefit": "تسهيل وصول الطالب وأسرته إلى الشرح ومتابعة التعلّم.",
+      "metric": "انتظام الوصول إلى الدروس وإتمام الأنشطة التابعة لها.",
+      "sources": [
+        {
+          "repo": "test1",
+          "title": "منصة لغتي",
+          "url": "https://github.com/omk811/test1",
+          "created": "2025-09-13",
+          "updated": "2026-11-28"
+        },
+        {
+          "repo": "join",
+          "title": "قناة الدروس عن بُعد",
+          "url": "https://github.com/omk811/join",
+          "created": "2026-01-10",
+          "updated": "2026-11-03"
+        },
+        {
+          "repo": "whatsapp",
+          "title": "مجتمعات الصف الخامس",
+          "url": "https://github.com/omk811/whatsapp",
+          "created": "2026-09-13",
+          "updated": "2026-09-13"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "خطتي للمذاكرة والمراجعة",
+      "category": "productivity",
+      "subtitle": "تنظيم الاستعداد للاختبارات",
+      "achievement": "أعددت خطة مذاكرة تفاعلية ودليلًا للدروس المهمة في الاختبار النهائي.",
+      "benefit": "مساندة الطالب في ترتيب المراجعة وتوزيع وقت المذاكرة.",
+      "metric": "نسبة إتمام خطة المراجعة في موعدها.",
+      "sources": [
+        {
+          "repo": "2",
+          "title": "خطتي للمذاكرة",
+          "url": "https://github.com/omk811/2",
+          "created": "2026-05-02",
+          "updated": "2026-11-28"
+        },
+        {
+          "repo": "examlasson",
+          "title": "الدروس المهمة في الامتحان النهائي – لغتي الجميلة – الصف الخامس",
+          "url": "https://github.com/omk811/examlasson",
+          "created": "2026-04-21",
+          "updated": "2026-04-21"
+        }
+      ]
+    },
+    {
+      "id": "participation",
+      "title": "المشاركة الصفية والتعلّم التعاوني",
+      "category": "work",
+      "subtitle": "تنظيم أنشطة الحصة",
+      "achievement": "أعددت أداة للاختيار الصفي ومنظمين لأنشطة التعلّم عن بُعد والأسئلة التعاونية.",
+      "benefit": "تيسير إدارة المشاركة وتوزيع الأنشطة في الحصة.",
+      "metric": "تنوع المشاركين وزمن تنظيم النشاط.",
+      "sources": [
+        {
+          "repo": "random",
+          "title": "المشارك الصفي",
+          "url": "https://github.com/omk811/random",
+          "created": "2026-09-19",
+          "updated": "2026-09-19"
+        },
+        {
+          "repo": "Teams",
+          "title": "نصائح طبيب – منظّم اجتماع تيمز (خيارات عشوائية)",
+          "url": "https://github.com/omk811/Teams",
+          "created": "2026-04-12",
+          "updated": "2026-04-15"
+        },
+        {
+          "repo": "teams2",
+          "title": "الغراب والثعلب – منظّم اجتماع تيمز (خيارات عشوائية)",
+          "url": "https://github.com/omk811/teams2",
+          "created": "2026-04-14",
+          "updated": "2026-04-21"
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "الاختبارات ونماذج الإجابة",
+      "category": "productivity",
+      "subtitle": "التقويم والتغذية الراجعة",
+      "achievement": "أعددت اختبارات إلكترونية ومسابقات ونماذج إجابة تساعد على التدريب ومراجعة الاستجابات.",
+      "benefit": "توفير فرص إضافية للتدريب والتصحيح والمراجعة.",
+      "metric": "دقة الإجابات قبل التدريب وبعده في مهارة محددة.",
+      "sources": [
+        {
+          "repo": "arabictest1",
+          "title": "اختبار اللغة العربية - الصف الخامس",
+          "url": "https://github.com/omk811/arabictest1",
+          "created": "2025-10-04",
+          "updated": "2025-10-04"
+        },
+        {
+          "repo": "arabicTest2",
+          "title": "الاختبار التفاعلي - الصف الخامس",
+          "url": "https://github.com/omk811/arabicTest2",
+          "created": "2025-10-26",
+          "updated": "2025-10-26"
+        },
+        {
+          "repo": "fifth",
+          "title": "مسابقة اللغة العربية للصف الخامس",
+          "url": "https://github.com/omk811/fifth",
+          "created": "2025-11-05",
+          "updated": "2025-11-05"
+        },
+        {
+          "repo": "arabic-grammar-quiz",
+          "title": "مغامرة الكلمات",
+          "url": "https://github.com/omk811/arabic-grammar-quiz",
+          "created": "2026-08-30",
+          "updated": "2026-08-30"
+        },
+        {
+          "repo": "mock1",
+          "title": "نماذج الإجابة — اللغة العربية — الصف الخامس الأساسي",
+          "url": "https://github.com/omk811/mock1",
+          "created": "2026-04-06",
+          "updated": "2026-04-06"
+        },
+        {
+          "repo": "T5",
+          "title": "نموذج الإجابة — الاختبار القصير الثاني",
+          "url": "https://github.com/omk811/T5",
+          "created": "2026-03-31",
+          "updated": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "الإعراب والبناء",
+      "category": "productivity",
+      "subtitle": "تدريبات نحوية متدرجة",
+      "achievement": "أعددت شروحًا وأنشطة ومسابقات لتصنيف الكلمات المعربة والمبنية وتطبيق المهارة.",
+      "benefit": "تنويع فرص الشرح والتطبيق وفق حاجة المتعلم.",
+      "metric": "دقة التمييز بين الكلمات المعربة والمبنية.",
+      "sources": [
+        {
+          "repo": "i3rab",
+          "title": "الإعراب والبناء",
+          "url": "https://github.com/omk811/i3rab",
+          "created": "2026-08-31",
+          "updated": "2026-09-15"
+        },
+        {
+          "repo": "3",
+          "title": "الإعراب والبناء",
+          "url": "https://github.com/omk811/3",
+          "created": "2026-08-24",
+          "updated": "2026-08-28"
+        },
+        {
+          "repo": "test2",
+          "title": "مسابقة المعرب والمبني",
+          "url": "https://github.com/omk811/test2",
+          "created": "2025-09-13",
+          "updated": "2025-09-13"
+        },
+        {
+          "repo": "test3",
+          "title": "تصنيف الكلمات المعربة والمبنية",
+          "url": "https://github.com/omk811/test3",
+          "created": "2025-09-13",
+          "updated": "2025-09-13"
+        },
+        {
+          "repo": "test4",
+          "title": "لعبة الإعراب والبناء - سورة الفيل",
+          "url": "https://github.com/omk811/test4",
+          "created": "2025-09-13",
+          "updated": "2025-09-13"
+        },
+        {
+          "repo": "test5",
+          "title": "اختبار الكلمات المعربة والمبنية",
+          "url": "https://github.com/omk811/test5",
+          "created": "2025-09-14",
+          "updated": "2025-09-14"
+        },
+        {
+          "repo": "test6",
+          "title": "اختبار الكلمات المعربة والمبنية",
+          "url": "https://github.com/omk811/test6",
+          "created": "2025-09-14",
+          "updated": "2025-09-14"
+        },
+        {
+          "repo": "test7",
+          "title": "نشاط المعرب والمبني التفاعلي",
+          "url": "https://github.com/omk811/test7",
+          "created": "2025-09-16",
+          "updated": "2025-09-16"
+        }
+      ]
+    },
+    {
+      "id": "nominal",
+      "title": "الجملة الاسمية والفاعل والمفعول به",
+      "category": "productivity",
+      "subtitle": "بناء المهارات النحوية",
+      "achievement": "أعددت دروسًا وألعابًا وتدريبات في الجملة الاسمية والفاعل والمفعول به.",
+      "benefit": "دعم فهم مكونات الجملة والتطبيق عليها.",
+      "metric": "أداء الطالب في تحديد الوظيفة النحوية وإعرابها.",
+      "sources": [
+        {
+          "repo": "nominal",
+          "title": "الجملة الاسمية",
+          "url": "https://github.com/omk811/nominal",
+          "created": "2026-08-31",
+          "updated": "2026-08-31"
+        },
+        {
+          "repo": "jumlaEsmiah",
+          "title": "الجملة الاسمية - المبتدأ والخبر",
+          "url": "https://github.com/omk811/jumlaEsmiah",
+          "created": "2025-09-22",
+          "updated": "2025-09-22"
+        },
+        {
+          "repo": "jumlaesmiah2",
+          "title": "لعبة الجملة الاسمية التفاعلية",
+          "url": "https://github.com/omk811/jumlaesmiah2",
+          "created": "2025-09-24",
+          "updated": "2025-09-24"
+        },
+        {
+          "repo": "fa3el",
+          "title": "رحلة الفاعل",
+          "url": "https://github.com/omk811/fa3el",
+          "created": "2025-10-03",
+          "updated": "2026-10-10"
+        },
+        {
+          "repo": "fa3elQuiz",
+          "title": "تدريبات مكثفة حول الفاعل",
+          "url": "https://github.com/omk811/fa3elQuiz",
+          "created": "2025-10-15",
+          "updated": "2025-10-22"
+        },
+        {
+          "repo": "mf3oolbh",
+          "title": "شرح المفعول به",
+          "url": "https://github.com/omk811/mf3oolbh",
+          "created": "2025-10-05",
+          "updated": "2025-10-05"
+        },
+        {
+          "repo": "Mf3ool-",
+          "title": "درس المفعول به – أنشطة تفاعلية",
+          "url": "https://github.com/omk811/Mf3ool-",
+          "created": "2025-11-05",
+          "updated": "2025-11-05"
+        }
+      ]
+    },
+    {
+      "id": "nawasikh",
+      "title": "كان وإنّ وأخواتهما",
+      "category": "productivity",
+      "subtitle": "تطبيق النواسخ",
+      "achievement": "أعددت شروحًا وأنشطة تعاونية وألعابًا عن كان وإنّ وأخواتهما والأفعال التامة والناقصة.",
+      "benefit": "تدريب الطالب على أثر النواسخ في الجملة الاسمية.",
+      "metric": "دقة ضبط اسم الناسخ وخبره في تطبيق مستقل.",
+      "sources": [
+        {
+          "repo": "Kana",
+          "title": "كان وأخواتها - درس تفاعلي",
+          "url": "https://github.com/omk811/Kana",
+          "created": "2026-01-03",
+          "updated": "2026-01-29"
+        },
+        {
+          "repo": "KanaPlay",
+          "title": "لعبة كان وأخواتها - المحور الرابع",
+          "url": "https://github.com/omk811/KanaPlay",
+          "created": "2026-01-07",
+          "updated": "2026-02-08"
+        },
+        {
+          "repo": "inna_lesson",
+          "title": "إنَّ وأخواتها - درس تفاعلي",
+          "url": "https://github.com/omk811/inna_lesson",
+          "created": "2026-01-03",
+          "updated": "2026-01-03"
+        },
+        {
+          "repo": "inna_lesson2",
+          "title": "إنّ وأخواتها - درس تفاعلي",
+          "url": "https://github.com/omk811/inna_lesson2",
+          "created": "2026-01-05",
+          "updated": "2026-01-05"
+        },
+        {
+          "repo": "innaPlay",
+          "title": "لعبة إنَّ وأخواتها",
+          "url": "https://github.com/omk811/innaPlay",
+          "created": "2026-01-07",
+          "updated": "2026-01-07"
+        },
+        {
+          "repo": "k1",
+          "title": "لعبة الأفعال والحروف الناسخة",
+          "url": "https://github.com/omk811/k1",
+          "created": "2026-03-01",
+          "updated": "2026-03-01"
+        },
+        {
+          "repo": "k2",
+          "title": "نشاط تفاعلي — إنَّ وأخواتها",
+          "url": "https://github.com/omk811/k2",
+          "created": "2026-03-02",
+          "updated": "2026-03-02"
+        },
+        {
+          "repo": "T2",
+          "title": "نشاط إعراب إنّ وأخواتها – الصف الخامس",
+          "url": "https://github.com/omk811/T2",
+          "created": "2026-03-12",
+          "updated": "2026-03-12"
+        },
+        {
+          "repo": "play1",
+          "title": "لعبة الأفعال التامة والناقصة",
+          "url": "https://github.com/omk811/play1",
+          "created": "2026-01-30",
+          "updated": "2026-01-30"
+        }
+      ]
+    },
+    {
+      "id": "spelling",
+      "title": "الهمزات والألف في آخر الأفعال",
+      "category": "productivity",
+      "subtitle": "تعزيز المهارات الإملائية",
+      "achievement": "أعددت دروسًا وتدريبات وألعابًا في همزتي الوصل والقطع وهمزة ابن والألف في آخر الأفعال.",
+      "benefit": "إتاحة التدريب المتكرر على المهارات الإملائية.",
+      "metric": "انخفاض أخطاء المهارة في كتابة مستقلة.",
+      "sources": [
+        {
+          "repo": "hamza",
+          "title": "همزة الوصل وهمزة القطع",
+          "url": "https://github.com/omk811/hamza",
+          "created": "2026-08-31",
+          "updated": "2026-09-20"
+        },
+        {
+          "repo": "w",
+          "title": "رحلة الهمزتين",
+          "url": "https://github.com/omk811/w",
+          "created": "2026-10-02",
+          "updated": "2026-10-05"
+        },
+        {
+          "repo": "Test11",
+          "title": "نشاط همزة الوصل وهمزة القطع",
+          "url": "https://github.com/omk811/Test11",
+          "created": "2026-09-22",
+          "updated": "2026-09-22"
+        },
+        {
+          "repo": "test8",
+          "title": "الألعاب التفاعلية في همزتي الوصل والقطع",
+          "url": "https://github.com/omk811/test8",
+          "created": "2025-09-17",
+          "updated": "2025-09-17"
+        },
+        {
+          "repo": "test9",
+          "title": "لعبة همزة الوصل والقطع",
+          "url": "https://github.com/omk811/test9",
+          "created": "2025-09-18",
+          "updated": "2025-09-19"
+        },
+        {
+          "repo": "test10",
+          "title": "لعبة همزتي الوصل والقطع - الصف الخامس",
+          "url": "https://github.com/omk811/test10",
+          "created": "2025-09-19",
+          "updated": "2025-09-19"
+        },
+        {
+          "repo": "ibnhamza",
+          "title": "درس إثبات وحذف همزة ابن",
+          "url": "https://github.com/omk811/ibnhamza",
+          "created": "2025-10-03",
+          "updated": "2025-10-20"
+        },
+        {
+          "repo": "hamztibn",
+          "title": "إثبات همزة ابن وحذفها",
+          "url": "https://github.com/omk811/hamztibn",
+          "created": "2026-10-22",
+          "updated": "2026-10-22"
+        },
+        {
+          "repo": "alef-lesson",
+          "title": "الألف في آخر الأفعال - درس تفاعلي",
+          "url": "https://github.com/omk811/alef-lesson",
+          "created": "2026-01-03",
+          "updated": "2026-01-03"
+        },
+        {
+          "repo": "alifPlay",
+          "title": "لعبة الألف في آخر الأفعال",
+          "url": "https://github.com/omk811/alifPlay",
+          "created": "2026-01-08",
+          "updated": "2026-01-08"
+        }
+      ]
+    },
+    {
+      "id": "punctuation",
+      "title": "علامات الترقيم",
+      "category": "productivity",
+      "subtitle": "الترقيم في سياق الجملة",
+      "achievement": "أعددت دروسًا وألعابًا ومراجعات للفاصلة والفاصلة المنقوطة وعلامة التنصيص.",
+      "benefit": "مساندة فهم مواضع علامات الترقيم وتطبيقها.",
+      "metric": "دقة وضع العلامة المناسبة في نص جديد.",
+      "sources": [
+        {
+          "repo": "faseila",
+          "title": "شرح الفاصلة",
+          "url": "https://github.com/omk811/faseila",
+          "created": "2025-11-08",
+          "updated": "2025-11-08"
+        },
+        {
+          "repo": "Semicolon-lesson",
+          "title": "الفاصلة المنقوطة - درس تفاعلي",
+          "url": "https://github.com/omk811/Semicolon-lesson",
+          "created": "2026-01-03",
+          "updated": "2026-01-03"
+        },
+        {
+          "repo": "Semicolon-game",
+          "title": "لعبة الفاصلة المنقوطة",
+          "url": "https://github.com/omk811/Semicolon-game",
+          "created": "2026-01-08",
+          "updated": "2026-01-08"
+        },
+        {
+          "repo": "Quotation-lesson",
+          "title": "علامة التنصيص - درس تفاعلي",
+          "url": "https://github.com/omk811/Quotation-lesson",
+          "created": "2026-01-03",
+          "updated": "2026-01-03"
+        },
+        {
+          "repo": "Quotation-marks-game",
+          "title": "لعبة علامة التنصيص - المحور السادس",
+          "url": "https://github.com/omk811/Quotation-marks-game",
+          "created": "2026-01-08",
+          "updated": "2026-01-08"
+        },
+        {
+          "repo": "T3",
+          "title": "مراجعة علامة التنصيص — الصف الخامس",
+          "url": "https://github.com/omk811/T3",
+          "created": "2026-03-14",
+          "updated": "2026-03-14"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "فهم النص والتعبير الكتابي",
+      "category": "productivity",
+      "subtitle": "القراءة والكتابة",
+      "achievement": "أعددت موارد لعناصر النص السردي وأنواع النصوص والعلاقات بين الجمل ووصف الشخصية والحوار والكتابة التفسيرية.",
+      "benefit": "ربط فهم بنية النص بمهارة التعبير عنه.",
+      "metric": "تحسن استجابات الفهم وجودة الكتابة وفق محك واضح.",
+      "sources": [
+        {
+          "repo": "3nser",
+          "title": "عناصر النص السردي - الصف الخامس",
+          "url": "https://github.com/omk811/3nser",
+          "created": "2025-09-21",
+          "updated": "2026-09-23"
+        },
+        {
+          "repo": "na9oo9",
+          "title": "أنواع النصوص - الأستاذ خليل",
+          "url": "https://github.com/omk811/na9oo9",
+          "created": "2025-12-31",
+          "updated": "2025-12-31"
+        },
+        {
+          "repo": "1",
+          "title": "العلاقات بين الجمل — الصف الخامس",
+          "url": "https://github.com/omk811/1",
+          "created": "2026-04-21",
+          "updated": "2026-04-21"
+        },
+        {
+          "repo": "wa9f",
+          "title": "وصف الشخصية",
+          "url": "https://github.com/omk811/wa9f",
+          "created": "2026-10-22",
+          "updated": "2026-10-24"
+        },
+        {
+          "repo": "hiwarOwa9f",
+          "title": "نماذج الحوار الوصفي",
+          "url": "https://github.com/omk811/hiwarOwa9f",
+          "created": "2025-11-29",
+          "updated": "2025-11-29"
+        },
+        {
+          "repo": "Page119-120",
+          "title": "كتابة مقطع تفسيري – ماذا أعرف عن؟",
+          "url": "https://github.com/omk811/Page119-120",
+          "created": "2026-02-23",
+          "updated": "2026-02-23"
+        },
+        {
+          "repo": "t4",
+          "title": "لعبة أنواع الجمل - اللغة العربية",
+          "url": "https://github.com/omk811/t4",
+          "created": "2026-03-26",
+          "updated": "2026-03-26"
+        }
+      ]
+    },
+    {
+      "id": "poetry",
+      "title": "النصوص الشعرية",
+      "category": "productivity",
+      "subtitle": "شرح النص الأدبي",
+      "achievement": "أعددت شروحًا تفاعلية لقصيدة سليمان والحمامة وعُمان في سجل الدهر وسر الوجود.",
+      "benefit": "تقريب المعنى والمفردات والقيم للطالب.",
+      "metric": "فهم المعاني والاستدلال من النص في مهمة جديدة.",
+      "sources": [
+        {
+          "repo": "so1",
+          "title": "قصيدة سليمان والحمامة - أحمد شوقي",
+          "url": "https://github.com/omk811/so1",
+          "created": "2026-06-26",
+          "updated": "2026-09-14"
+        },
+        {
+          "repo": "suleiman",
+          "title": "قصيدة سليمان والحمامة - شرح تفاعلي للصف الخامس",
+          "url": "https://github.com/omk811/suleiman",
+          "created": "2025-09-28",
+          "updated": "2025-09-28"
+        },
+        {
+          "repo": "Oman-in-history",
+          "title": "عُمانُ في سِجِلِّ الدَّهْرِ",
+          "url": "https://github.com/omk811/Oman-in-history",
+          "created": "2026-08-31",
+          "updated": "2026-08-31"
+        },
+        {
+          "repo": "OmaninHistory",
+          "title": "شرح قصيدة: عُمان في سجل الدهر",
+          "url": "https://github.com/omk811/OmaninHistory",
+          "created": "2025-10-18",
+          "updated": "2025-10-18"
+        },
+        {
+          "repo": "oman-1",
+          "title": "عُمان في سجل الدهر",
+          "url": "https://github.com/omk811/oman-1",
+          "created": "2026-10-28",
+          "updated": "2026-10-28"
+        },
+        {
+          "repo": "sw",
+          "title": "سِرُّ الوجودِ",
+          "url": "https://github.com/omk811/sw",
+          "created": "2026-08-31",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "دروس القراءة والاستماع",
+      "category": "productivity",
+      "subtitle": "الفهم والمفردات",
+      "achievement": "أعددت دروسًا تفاعلية في القراءة والاستماع تشمل اليوم الأول في المدرسة وفي أيام الشدة وكيس الخصام وغيرها.",
+      "benefit": "تنويع عرض النص والمفردات والتدريب على الفهم.",
+      "metric": "دقة إجابات الفهم والمفردات بعد قراءة نص مماثل.",
+      "sources": [
+        {
+          "repo": "firstday",
+          "title": "اليوم الأول في المدرسة",
+          "url": "https://github.com/omk811/firstday",
+          "created": "2026-08-31",
+          "updated": "2026-09-12"
+        },
+        {
+          "repo": "harddays",
+          "title": "في أيام الشدة",
+          "url": "https://github.com/omk811/harddays",
+          "created": "2026-08-31",
+          "updated": "2026-10-09"
+        },
+        {
+          "repo": "frombadday",
+          "title": "في أيام الشدة - الدرس الثاني",
+          "url": "https://github.com/omk811/frombadday",
+          "created": "2025-10-01",
+          "updated": "2025-10-01"
+        },
+        {
+          "repo": "kees",
+          "title": "كيس الخصام",
+          "url": "https://github.com/omk811/kees",
+          "created": "2026-09-06",
+          "updated": "2026-09-06"
+        },
+        {
+          "repo": "world",
+          "title": "العالم أصغر من ذي قبل",
+          "url": "https://github.com/omk811/world",
+          "created": "2026-01-26",
+          "updated": "2026-01-26"
+        },
+        {
+          "repo": "Dinosaurs",
+          "title": "الديناصورات عاشت في عُمان - مع المفردات التفاعلية",
+          "url": "https://github.com/omk811/Dinosaurs",
+          "created": "2026-01-28",
+          "updated": "2026-02-01"
+        },
+        {
+          "repo": "nasser",
+          "title": "نصر زائف",
+          "url": "https://github.com/omk811/nasser",
+          "created": "2026-02-24",
+          "updated": "2026-02-24"
+        },
+        {
+          "repo": "Q3",
+          "title": "الأسئلة الثلاثة",
+          "url": "https://github.com/omk811/Q3",
+          "created": "2026-02-26",
+          "updated": "2026-02-26"
+        },
+        {
+          "repo": "jrat-lal",
+          "title": "جرّة لال",
+          "url": "https://github.com/omk811/jrat-lal",
+          "created": "2026-02-26",
+          "updated": "2026-02-26"
+        },
+        {
+          "repo": "3nbr",
+          "title": "لعبة العنبر",
+          "url": "https://github.com/omk811/3nbr",
+          "created": "2026-02-24",
+          "updated": "2026-02-24"
+        },
+        {
+          "repo": "QaBooS",
+          "title": "أسئلة تفاعلية - شخصية السلطان قابوس",
+          "url": "https://github.com/omk811/QaBooS",
+          "created": "2025-10-16",
+          "updated": "2025-10-18"
+        }
+      ]
+    },
+    {
+      "id": "applied",
+      "title": "نصوص المحاور وألعابها",
+      "category": "productivity",
+      "subtitle": "التعلّم بالممارسة",
+      "achievement": "أعددت دروسًا وألعابًا حول قدرة الله تعالى ونصائح طبيب والغراب والثعلب، مع أنشطة تحليل النص.",
+      "benefit": "الجمع بين الشرح والتطبيق التفاعلي ومراجعة الفهم.",
+      "metric": "نسبة إتمام النشاط ودقة الاستجابة في تطبيق لاحق.",
+      "sources": [
+        {
+          "repo": "allah",
+          "title": "قدرة الله تعالى – آيات من سورة النحل (65-69)",
+          "url": "https://github.com/omk811/allah",
+          "created": "2026-02-23",
+          "updated": "2026-02-23"
+        },
+        {
+          "repo": "God-Power",
+          "title": "قدرة الله تعالى - درس تفاعلي",
+          "url": "https://github.com/omk811/God-Power",
+          "created": "2026-01-05",
+          "updated": "2026-01-05"
+        },
+        {
+          "repo": "Quran-powers-game",
+          "title": "لعبة قدرة الله تعالى - سورة النحل",
+          "url": "https://github.com/omk811/Quran-powers-game",
+          "created": "2026-01-09",
+          "updated": "2026-02-08"
+        },
+        {
+          "repo": "Doctor-advice-lesson",
+          "title": "نصائح طبيب - درس تفاعلي",
+          "url": "https://github.com/omk811/Doctor-advice-lesson",
+          "created": "2026-01-03",
+          "updated": "2026-02-08"
+        },
+        {
+          "repo": "Nasaeh-tabeeb-game",
+          "title": "نصائح طبيب - المحور الخامس",
+          "url": "https://github.com/omk811/Nasaeh-tabeeb-game",
+          "created": "2026-01-09",
+          "updated": "2026-02-08"
+        },
+        {
+          "repo": "P",
+          "title": "الغراب والثعلب - درس تفاعلي",
+          "url": "https://github.com/omk811/P",
+          "created": "2026-01-03",
+          "updated": "2026-02-08"
+        },
+        {
+          "repo": "Crow-fox-game",
+          "title": "لعبة الغراب والثعلب التفاعلية",
+          "url": "https://github.com/omk811/Crow-fox-game",
+          "created": "2026-01-09",
+          "updated": "2026-01-09"
+        },
+        {
+          "repo": "87",
+          "title": "تحليل النص الشعري - الغراب والثعلب",
+          "url": "https://github.com/omk811/87",
+          "created": "2026-04-21",
+          "updated": "2026-04-21"
+        }
+      ]
+    }
+  ]
+}

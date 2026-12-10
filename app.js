@@ -1,108 +1,114 @@
-"use strict";
+'use strict';
 (() => {
-  const reading = document.getElementById("reading");
-  const status = document.getElementById("copy-status");
-  const copyButton = document.getElementById("copy-memo");
-  const applyReading = (large) => {
-    document.body.classList.toggle("large-text", large);
-    reading.setAttribute("aria-pressed", String(large));
-    reading.textContent = large ? "حجم الخط المعتاد" : "تكبير الخط";
+  const data = JSON.parse(document.getElementById('project-data').textContent);
+  const projects = new Map(data.projects.map(p => [p.id, p]));
+  const categories = new Map(data.categories.map(c => [c.id, c.title]));
+  const $ = id => document.getElementById(id);
+  const cards = [...document.querySelectorAll('.project')];
+  const categoryButtons = [...document.querySelectorAll('.category')];
+  const dialog = $('achievement-dialog');
+  const number = n => new Intl.NumberFormat('ar-OM').format(n);
+  const normalize = s => s.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase();
+  let selected;
+  let toastTimer;
+  const toast = message => {
+    clearTimeout(toastTimer);
+    $('status').textContent = message;
+    toastTimer = setTimeout(() => { $('status').textContent = ''; }, 6000);
   };
-  try {
-    applyReading(localStorage.getItem("khalil-reading-large") === "true");
-  } catch {
-    /* Reading controls also work without storage. */
-  }
-  document.getElementById("tools").hidden = false;
-  document.getElementById("memo-tools").hidden = false;
-  reading.addEventListener("click", () => {
-    const large = !document.body.classList.contains("large-text");
-    applyReading(large);
-    try {
-      localStorage.setItem("khalil-reading-large", String(large));
-    } catch {
-      /* Optional preference only. */
-    }
-  });
-  document
-    .getElementById("print")
-    .addEventListener("click", () => window.print());
-
-  copyButton.addEventListener("click", async () => {
-    const memo = document.querySelector(".memo");
-    copyButton.disabled = true;
-    try {
-      if (!navigator.clipboard?.writeText)
-        throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(memo.innerText.trim());
-      status.textContent = "نُسخ نص المذكرة.";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(memo);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent =
-        "تعذّر النسخ التلقائي. حُدّد النص؛ استخدم أمر النسخ في جهازك.";
-    } finally {
-      copyButton.disabled = false;
-    }
-  });
-
-  const links = [...document.querySelectorAll(".section-nav a")];
-  const sections = links.map((link) =>
-    document.querySelector(link.getAttribute("href")),
-  );
-  let scheduled = false;
-  const updateCurrent = () => {
-    scheduled = false;
-    // The mobile navigation wraps naturally when fonts grow; use its live height.
-    const header = document.querySelector(".site-header");
-    const sidebar = document.querySelector(".sidebar");
-    const mobile = window.matchMedia("(max-width: 900px)").matches;
-    sidebar.style.top = `${header.offsetHeight}px`;
-    const offset =
-      header.offsetHeight + (mobile ? sidebar.offsetHeight : 0) + 32;
-    document.documentElement.style.scrollPaddingTop = `${offset}px`;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= offset) active = section;
-    }
-    if (
-      window.scrollY + window.innerHeight >=
-      document.documentElement.scrollHeight - 8
-    )
-      active = sections.at(-1);
-    links.forEach((link) => {
-      if (link.hash === `#${active.id}`)
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+  const filter = () => {
+    const query = normalize($('search').value.trim());
+    const category = $('category').value;
+    const year = $('year').value;
+    let count = 0, sources = 0;
+    cards.forEach(card => {
+      const visible = (category === 'all' || card.dataset.category === category)
+        && (year === 'all' || card.dataset.years.split(' ').includes(year))
+        && normalize(card.dataset.search).includes(query);
+      card.hidden = !visible;
+      if (visible) { count++; sources += projects.get(card.id).sources.length; }
     });
+    categoryButtons.forEach(button => button.setAttribute('aria-pressed', String(category === button.dataset.category)));
+    $('result-count').textContent = `${number(count)} إنجازًا · ${number(sources)} شاهد من GitHub`;
+    $('empty').hidden = count > 0;
+    $('year-note').hidden = year === 'all';
   };
-  const scheduleUpdate = () => {
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(updateCurrent);
+  const plainText = p => [
+    `عنوان الإنجاز: ${p.title}`,
+    'إعداد وتطوير: الأستاذ خليل البلوشي',
+    `نوع الإنجاز المقترح: ${categories.get(p.category)}`,
+    `وصف العمل المنفّذ: ${p.achievement}`,
+    `الفائدة المستهدفة: ${p.benefit}`,
+    `مؤشر مقترح لقياس الأثر: ${p.metric}`,
+    'فترة التنفيذ الفعلية ونتائج القياس: تُستكمل بعد التحقق.',
+    'الشواهد:',
+    ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\nإنشاء المستودع: ${s.created}؛ آخر تحديث: ${s.updated}`),
+    'تاريخ مراجعة السجل: 2026-12-10. التصنيف مقترح ولا يمثل اعتمادًا رسميًا من إجادة.'
+  ].join('\n\n');
+  const node = (tag, text, className) => {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+  const open = p => {
+    selected = p;
+    const content = $('dialog-content');
+    content.replaceChildren();
+    const title = node('h2', p.title); title.id = 'dialog-title';
+    content.append(title);
+    const fields = node('dl');
+    [ ['إعداد وتطوير', 'الأستاذ خليل البلوشي'], ['نوع الإنجاز المقترح', categories.get(p.category)], ['العمل المنفّذ', p.achievement], ['الفائدة المستهدفة', p.benefit], ['مؤشر مقترح لقياس الأثر', p.metric], ['فترة التنفيذ ونتائج القياس', 'تُستكمل بعد التحقق؛ تواريخ المستودعات أدناه ليست بديلًا عن فترة التنفيذ الفعلية.'] ].forEach(([label,value]) => fields.append(node('dt', label), node('dd', value)));
+    content.append(fields, node('h3', 'الشواهد الرقمية'));
+    const list = node('ul', '', 'sources');
+    p.sources.forEach(source => {
+      const item = node('li');
+      const link = node('a', source.title); link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      item.append(link, node('small', `إنشاء: ${source.created} · آخر تحديث: ${source.updated}${source.note ? ' · ' + source.note : ''}`));
+      list.append(item);
+    });
+    content.append(list);
+    if (!dialog.open) dialog.showModal();
+    $('close-dialog').focus();
+  };
+  const copy = async p => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(plainText(p));
+      toast('نُسخ نص الإنجاز وشواهده. راجع فترة التنفيذ ونتائج القياس قبل إدخاله في إجادة.');
+    } catch {
+      open(p);
+      const area = node('textarea', '', 'manual-copy');
+      area.value = plainText(p); area.readOnly = true; area.setAttribute('aria-label', 'نص الإنجاز للنسخ اليدوي');
+      $('dialog-content').append(area); area.focus(); area.select();
+      toast('تعذّر النسخ التلقائي. حُدّد النص للنسخ يدويًا.');
     }
   };
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate);
-  window.addEventListener("pageshow", scheduleUpdate);
-  if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(scheduleUpdate);
-    observer.observe(document.querySelector(".site-header"));
-    observer.observe(document.querySelector(".sidebar"));
-  }
-  updateCurrent();
-
-  // Include supplementary resource links in print even if the disclosure is closed.
-  const details = document.querySelector(".resource-details");
-  let wasOpen = details.open;
-  window.addEventListener("beforeprint", () => {
-    wasOpen = details.open;
-    details.open = true;
+  $('search').addEventListener('input', filter);
+  $('category').addEventListener('change', filter);
+  $('year').addEventListener('change', filter);
+  $('reset').addEventListener('click', () => { $('search').value = ''; $('category').value = 'all'; $('year').value = 'all'; filter(); });
+  categoryButtons.forEach(button => button.addEventListener('click', () => {
+    $('category').value = $('category').value === button.dataset.category ? 'all' : button.dataset.category;
+    filter(); $('achievements').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }));
+  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => open(projects.get(button.dataset.open))));
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copy(projects.get(button.dataset.copy))));
+  $('close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if(event.target === dialog) { const rect=dialog.getBoundingClientRect(); if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
+  $('copy-dialog').addEventListener('click', () => { if(selected) copy(selected); });
+  $('print-dialog').addEventListener('click', () => { document.body.classList.add('print-card'); window.print(); });
+  dialog.addEventListener('close', () => document.body.classList.remove('print-card'));
+  let detailState = [];
+  window.addEventListener('beforeprint', () => {
+    detailState = [...document.querySelectorAll('details')].map(details => [details, details.open]);
+    detailState.forEach(([details]) => { details.open = true; });
   });
-  window.addEventListener("afterprint", () => {
-    details.open = wasOpen;
+  window.addEventListener('afterprint', () => {
+    detailState.forEach(([details, wasOpen]) => { details.open = wasOpen; });
+    document.body.classList.remove('print-card');
   });
+  $('print').addEventListener('click', () => { document.body.classList.remove('print-card'); window.print(); });
+  document.documentElement.classList.add('js');
+  filter();
 })();
