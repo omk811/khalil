@@ -9,7 +9,7 @@ number=lambda n:str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨�
 def project_count(n):
     return 'لا مشاريع حاليًا' if n==0 else 'مشروع واحد' if n==1 else 'مشروعان' if n==2 else f'{number(n)} مشاريع' if n<=10 else f'{number(n)} مشروعًا'
 def source_list(sources):
-    return '<ul class="sources">'+''.join(f'<li><a href="{s["url"]}" target="_blank" rel="noopener noreferrer">{e(s["title"])}<span aria-hidden="true">↗</span></a><small><bdi>{e(s["repo"])}</bdi> · آخر تحديث {s["updated"]}</small></li>' for s in sources)+'</ul>'
+    return '<ul class="sources">'+''.join(f'<li><a href="{s["url"]}" target="_blank" rel="noopener noreferrer">{e(s["title"])}<span aria-hidden="true">↗</span></a><small><bdi>{e(s.get("label",s["repo"]))}</bdi> · آخر تحديث {s["updated"]}</small></li>' for s in sources)+'</ul>'
 summary=''.join(f'<button class="category {c["color"]}" data-category="{c["id"]}" aria-pressed="false"><span class="category-number">{number(i+1)}</span><strong>{c["title"]}</strong><span>{c["description"]}</span><small>{project_count(sum(c["id"] in p["categories"] for p in data["projects"]))}<b aria-hidden="true">↙</b></small></button>' for i,c in enumerate(data['categories']))
 cards=[]
 for i,p in enumerate(data['projects']):
@@ -23,7 +23,8 @@ for i,p in enumerate(data['projects']):
     else:
         modules=''
         evidence=source_list(p['sources'])
-    cards.append(f'''<article class="project" id="{p['id']}" data-category="{' '.join(p['categories'])}" data-years="{' '.join(years)}" data-search="{search}"><div class="card-top"><div class="project-tags">{tags}</div><span class="index">{number(str(i+1).zfill(2))}</span></div><p class="subtitle">{p['subtitle']}</p><h3>{p['title']}</h3><p>{p['achievement']}</p>{modules}<div class="benefit"><span>الفائدة المستهدفة</span><p>{p['benefit']}</p></div><details><summary>المكونات والشواهد الرقمية <span aria-hidden="true">＋</span></summary>{evidence}</details><div class="card-footer"><button class="text-button" data-open="{p['id']}">عرض بطاقة المشروع <span aria-hidden="true">←</span></button><button class="copy-mini" data-copy="{p['id']}" aria-label="نسخ إنجاز {p['title']}">نسخ لإجادة</button></div></article>''')
+    website=(f'<a class="primary project-website" href="{e(p["website"],quote=True)}" target="_blank" rel="noopener noreferrer">فتح المشروع</a>' if p.get('website') else '')
+    cards.append(f'''<article class="project" id="{p['id']}" data-category="{' '.join(p['categories'])}" data-years="{' '.join(years)}" data-search="{search}"><div class="card-top"><div class="project-tags">{tags}</div><span class="index">{number(str(i+1).zfill(2))}</span></div><p class="subtitle">{p['subtitle']}</p><h3>{p['title']}</h3><p>{p['achievement']}</p>{website}{modules}<div class="benefit"><span>الفائدة المستهدفة</span><p>{p['benefit']}</p></div><details><summary>المكونات والشواهد الرقمية <span aria-hidden="true">＋</span></summary>{evidence}</details><div class="card-footer"><button class="text-button" data-open="{p['id']}">عرض بطاقة المشروع <span aria-hidden="true">←</span></button><button class="copy-mini" data-copy="{p['id']}" aria-label="نسخ إنجاز {p['title']}">نسخ لإجادة</button></div></article>''')
 template=(root/'template.html').read_text()
-html=template.replace('<!-- CATEGORIES -->',summary).replace('<!-- PROJECTS -->','\n'.join(cards)).replace('<!-- DATA -->',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
+html=template.replace('<!-- PROJECT_COUNT -->',number(len(data['projects']))).replace('<!-- CATEGORIES -->',summary).replace('<!-- PROJECTS -->','\n'.join(cards)).replace('<!-- DATA -->',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 (root/'index.html').write_text(html)

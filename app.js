@@ -45,7 +45,7 @@
     'فترة التنفيذ الفعلية ونتائج القياس: تُستكمل بعد التحقق.',
     ...(p.components ? ['مكونات المشروع (موارد تابعة وليست إنجازات مستقلة):', ...p.components.map(m => m.title)] : []),
     'الشواهد:',
-    ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\nإنشاء المستودع: ${s.created}؛ آخر تحديث: ${s.updated}`),
+    ...p.sources.map(s => `${s.title}${s.note ? ' — ' + s.note : ''}\n${s.url}\n${s.kind === "site" ? "إنشاء الموقع" : "إنشاء المستودع"}: ${s.created}؛ آخر تحديث: ${s.updated}`),
     'تاريخ مراجعة السجل: 2026-12-10. التصنيف مقترح ولا يمثل اعتمادًا رسميًا من إجادة.'
   ].join('\n\n');
   const node = (tag, text, className) => {
@@ -61,7 +61,7 @@
     const title = node('h2', p.title); title.id = 'dialog-title';
     content.append(title);
     const fields = node('dl');
-    [ ['إعداد وتطوير', 'الأستاذ خليل البلوشي'], ['نطاق السجل', data.scope], ['مجالات إجادة المقترحة', p.categories.map(id => categories.get(id)).join('، ')], ['العمل المنفّذ', p.achievement], ['الفائدة المستهدفة', p.benefit], ['مؤشر مقترح لقياس الأثر', p.metric], ['فترة التنفيذ ونتائج القياس', 'تُستكمل بعد التحقق؛ تواريخ المستودعات أدناه ليست بديلًا عن فترة التنفيذ الفعلية.'] ].forEach(([label,value]) => fields.append(node('dt', label), node('dd', value)));
+    [ ['إعداد وتطوير', 'الأستاذ خليل البلوشي'], ['نطاق السجل', data.scope], ['مجالات إجادة المقترحة', p.categories.map(id => categories.get(id)).join('، ')], ['العمل المنفّذ', p.achievement], ['الفائدة المستهدفة', p.benefit], ['مؤشر مقترح لقياس الأثر', p.metric], ['فترة التنفيذ ونتائج القياس', 'تُستكمل بعد التحقق؛ تواريخ مصادر الشواهد أدناه ليست بديلًا عن فترة التنفيذ الفعلية.'] ].forEach(([label,value]) => fields.append(node('dt', label), node('dd', value)));
     content.append(fields);
     if(p.components) {
       content.append(node('h3', 'مكونات المشروع'));
